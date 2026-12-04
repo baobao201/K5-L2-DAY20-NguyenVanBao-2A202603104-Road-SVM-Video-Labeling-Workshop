@@ -10,6 +10,7 @@ data/*.webm
 data/clips/
 data/frames/
 data/contact_sheets/
+drive_upload/
 *.part
 .DS_Store
 Thumbs.db

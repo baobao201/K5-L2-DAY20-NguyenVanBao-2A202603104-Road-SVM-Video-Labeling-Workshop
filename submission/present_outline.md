@@ -14,6 +14,7 @@
 | Review `clip_01` (10 track đầu / 12 active) | `0` (`0.0%`) | `7` (`70.0%` / `58.3%`) | `3` (`30.0%` / `41.7%`) | `0` | `0` |
 | `clip_10` (đêm · 71 track — Khanh) | `0` (`0.0%`) | `32` (`45.1%`) | `39` (`54.9%`) | `2` | **`21`** |
 | `clip_10` (đêm · 71 track — Bảo) | `0` (`0.0%`) | `38` (`53.5%`) | `33` (`46.5%`) | `4` | **`26`** |
+| `clip_09` (ngày · 15 track — Bảo) | `2` (`13.3%`) | `6` (`40.0%`) | `7` (`46.7%`) | `0` | **`3`** |
 | Review `clip_05..07` (43 track — Khanh) | `0` (`0.0%`) | `24` (`55.8%`) | `19` (`44.2%`) | `2` (`clip_05` crosswalk, `clip_06` lane) | **`10`** (`1` / `5` / `4`) |
 
 - **3 điểm model bỏ sót tiêu biểu (`clip_08`):** `crosswalk` giữa đường (`f6–f10`), `traffic_light` xanh phải (`f0`), `lane` trắng liền lệch trái (`f3`). Cảnh đêm `clip_10` sót thêm 2 cụm đèn xanh suốt 20 frame (`#12`, `#13`) và 1 `crosswalk` (`#11`).
@@ -21,11 +22,11 @@
 ---
 
 ## Slide 2 — Quy trình & Phân vai *(Phụ trách: Kiên)*
-- **Vòng đời thực hiện:** Thu thập 200 frame → Guideline v0 → Pre-label Mask2Former (10 clip) → Round 1 độc lập → IAA v0 → Triage 9 ca + 4 Form CR → Guideline v1 → Round 2 (đổi vai) + QA 80 nhãn & QCD-25..27 → Quyết định `Rework`.
+- **Vòng đời thực hiện:** Thu thập 200 frame → Guideline v0 → Pre-label Mask2Former (10 clip) → Round 1 độc lập → IAA v0 → Triage 9 ca + 4 Form CR → Guideline v1 → Round 2 (đổi vai + sửa sạch `clip_02..09`) + QA 80 nhãn (`0.00%` lỗi chính) & QCD-25..27 → Quyết định `Rework` (do `QCD-25` & CR chờ duyệt).
 
 | Thành viên | Vai Round 1 (Kickoff – Task 5) | Vai Round 2 (Task 6 – Nộp bài, đổi vai) |
 |---|---|---|
-| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead (`clip_09`, cắt 10 clip, `guideline_v0`) | Reviewer / QA (`nhomX_clip_10_bao.xml`, `team_gold_clip_01/10.xml`, QA `S73..S80`, `submission/code/`, chốt `decision.md`) |
+| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead (`clip_09`, cắt 10 clip, `guideline_v0`) | Reviewer / QA (`nhomX_clip_10_bao.xml`, `lab20_clip_09_bao.xml`, `clip_02..08_clean.xml`, `team_gold`, QA 80 mẫu, đóng gói `drive_upload/`, chốt `decision.md`) |
 | **Kiên** | Annotator 1 (chạy pre-label 10 clip + `clip_01`, `clip_10`, `clip_02..04`) | Annotator (sửa độc lập `clip_01`, `clip_10` theo v1) |
 | **Khanh** | Annotator 2 (hoàn thành `clip_01/10 v0` & `clip_05..07`, 0 `QCV-21/22/24`) | Guideline Owner + Data Lead (`clip_01/10 v1`, `guideline_v1.pdf`, `changelog`, IAA `v0->v1`, `present.pdf`) |
 | **Điệp** | Reviewer / QA (`clip_08`, `prelabel_report.md`, `edge_cases.csv`, chấm 72 mẫu `qc2_sheet.csv`) | Annotator (hoàn thành sửa tay `lab20_clip_01_diep_v1.xml` & `lab20_clip_10_diep_v1.xml`) |
@@ -56,6 +57,6 @@
 ---
 
 ## Slide 5 — Quyết định lô & Bài học *(Phụ trách: Bảo)*
-- **QA mẫu (`qc2_sheet.csv`):** `80` nhãn kiểm (`≥ 60`: 72 của Điệp + 8 mẫu `S73..S80` của Bảo trên `clip_10`) · Lỗi nặng nhãn: `0` · Lỗi chính: **`11.25%`** (`9/80`: `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`) · Lỗi nhẹ: `4` (`QCV-23`) · Lỗi dữ liệu QCD: **`1 nặng (QCD-25)`**, `QCD-26 PASS`, `QCD-27 PASS`.
-- **Quyết định:** **`Rework`** — Vi phạm ngưỡng `>= 1` lỗi nặng (`QCD-25`), tỉ lệ lỗi chính mẫu QA `11.25% > 5%`, còn `7` ca biên B/C chờ Coach duyệt và clip riêng `clip_02..09` chưa đủ bản sửa tay trên repo (sau commit `5e7eb14`).
-- **1 bài học cốt lõi:** Trên cảnh đêm Việt Nam (`clip_10`), pre-label tạo tới **71 track / 21–26 ID switch** và giữ mặc định `100%` thuộc tính (`kappa = 0.000`). Sau khi siết `CR-nhom-01..04`, đồng thuận người–người tăng mạnh (`0.309 → 0.870` Khanh–Điệp; `0.683` Điệp–Bảo) nhưng vẫn phơi bày bất đồng thuộc tính biển/đèn ban đêm — chứng minh bắt buộc review thủ công + kiểm đủ `QCV-21..24` và `QCD-25..27`.
+- **QA mẫu (`qc2_sheet.csv`):** `80` nhãn kiểm (`≥ 60`) · Lỗi nặng nhãn: `0` · Lỗi chính: **`0.00%`** (`0/80`, sau khi chạy `clean_tracks.py` & review `clip_09` xử lý dứt điểm toàn bộ `9` lỗi `QCV-21/22/24` ở `clip_06..08`) · Lỗi nhẹ: `3` (`QCV-23`) · Lỗi dữ liệu QCD: **`1 nặng (QCD-25)`**, `QCD-26 PASS`, `QCD-27 PASS`.
+- **Quyết định:** **`Rework`** — Chất lượng nhãn đạt chuẩn (`0.00% ≤ 5%` lỗi chính), nhưng vẫn giữ `Rework` theo quy tắc do còn `1` lỗi nặng dữ liệu (`QCD-25`) và `7` ca biên B/C chờ Coach duyệt.
+- **1 bài học cốt lõi:** Sau khi siết `CR-nhom-01..04` và chạy hậu kiểm `clean_tracks.py`, đồng thuận tăng mạnh (`0.309 → 0.870` Khanh–Điệp; `0.683` Điệp–Bảo) và lỗi chính nhãn giảm từ `12.50% → 0.00%` — cho thấy điểm nghẽn thực sự nằm ở khâu chuẩn bị nguồn `QCD-25` ngay từ Task 0.

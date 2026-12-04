@@ -92,6 +92,7 @@ Chạy [prelabel_acceptance.py](../scripts/prelabel_acceptance.py) giữa XML pr
 | `clip_01` (ban ngày) | Toàn bộ 12 track active (`→ 6` track sạch — Khanh) | `0` (`0.0%`) | `6` (`50.0%`) | `6` (`50.0%`) | `0` | `0` |
 | `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 13` track sạch — Khanh) | `0` (`0.0%`) | `32` (`45.1%`) | `39` (`54.9%`) | `2` (`#2 crosswalk`, `#4 traffic_light`) | **`21`** |
 | `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 16` track sạch — Bảo) | `0` (`0.0%`) | `38` (`53.5%`) | `33` (`46.5%`) | `4` (`#2 crosswalk`, `#3/#13/#14 traffic_light`) | **`26`** |
+| `clip_09` (ban ngày) | Toàn bộ 15 track (`→ 5` track sạch — Bảo) | `2` (`13.3%`) | `6` (`40.0%`) | `7` (`46.7%`) | `0` | **`3`** |
 | `clip_05..07` (3 clip riêng) | Gộp `9+15+19 = 43` track (`→ 16` track sạch — Khanh) | `0` (`0.0%`) | `24` (`55.8%`) | `19` (`44.2%`) | `2` (`clip_05 #1 crosswalk`, `clip_06 #2 lane`) | **`10`** (`1` / `5` / `4`) |
 
 Kết quả thực chứng trên cảnh ban đêm `clip_10` (cả Điệp, Khanh và Bảo đều phải sửa `45.1%–53.5%`, xóa `45.1%–54.9%` và xử lý `21–26` ID switch) cùng 3 clip riêng `clip_05..07` (43 track phải sửa `55.8%`, xóa `44.2%`, `0%` accept nguyên vẹn) khẳng định pre-label học trên dữ liệu nước ngoài bị phân mảnh nghiêm trọng, chứng minh nhóm không accept mù pre-label. *(Ghi chú: file XML của Khanh ở `33a3c5a` đã gỡ tạm ở `5e7eb14` để export lại).*

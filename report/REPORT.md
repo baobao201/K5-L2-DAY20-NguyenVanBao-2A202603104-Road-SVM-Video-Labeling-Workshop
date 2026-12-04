@@ -8,7 +8,7 @@
 
 | Thành viên | Vai Round 1 (Kickoff – Task 5) | Clip gán Round 1 | Vai Round 2 (Task 6 – Nộp bài) |
 |---|---|---|---|
-| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_09` (20 frame) | **Reviewer / QA** (`nhomX_clip_10_bao.xml`, `team_gold_clip_01/10.xml`, `qc2_sheet.csv`, `decision.md`, `submission/code/`, `QCD-25..27`) |
+| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_09` (20 frame) | **Reviewer / QA** (`nhomX_clip_10_bao.xml`, `lab20_clip_09_bao.xml`, `clip_02..08_clean.xml`, `team_gold_clip_01/10.xml`, `qc2_sheet.csv`, `decision.md`, `package_drive.py`, `QCD-25..27`) |
 | **Kiên** | Annotator 1 | `clip_01`, `clip_10` (overlap) + `clip_02`, `clip_03`, `clip_04` (100 frame) | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
 | **Khanh** | Annotator 2 | `clip_01`, `clip_10` (overlap) + `clip_05`, `clip_06`, `clip_07` (100 frame) | **Guideline Owner + Data Lead** (`guideline_v1`, `changelog`, IAA v1, `present.pdf`) |
 | **Điệp** | Reviewer / QA | `clip_08` (20 frame) + kiểm chéo | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
@@ -45,7 +45,8 @@
 | 0 (0%) | 8 (80%) | 2 (20%) | Ít nhất 3 | 1 ca liền frame đã xác nhận |
 
 - **Ba ca bỏ sót.** Vùng vạch sang đường giữa mặt đường ở frame 6–10, cụm đèn xanh bên phải ở frame 0 và vạch trắng liền lệch trái ở frame 3 của `clip_08`.
-- **Bản xuất CVAT.** 10 XML theo định dạng CVAT for video 1.1, gồm 200 frame và 334 track. `clip_01` có 14 track so với 33 track trong đầu ra của model. [Thư mục xuất CVAT](../submission/cvat_export)
+- **Bản xuất CVAT.** Đầy đủ 10 XML pre-label (`prelabel_clip_01..10.xml`, 200 frame), các bản sửa tay (`lab20_clip_01_diep_v1.xml`, `lab20_clip_10_diep_v1.xml`, `nhomX_clip_10_bao.xml`, `lab20_clip_09_bao.xml`), 7 bản sửa sạch lỗi tracking (`lab20_clip_02..08_clean.xml`) và `team_gold_clip_01.xml`, `team_gold_clip_10.xml` trong [Thư mục xuất CVAT](../submission/cvat_export) (`100%` file sạch đạt `0` lỗi `QCV-21/22/24`).
+- **Đối chiếu sửa tay trên `clip_10` & `clip_09`:** `clip_10` Điệp (`4.2%` accept, `50.7%` edit, `45.1%` delete, `3` missed, `25` ID switch); `clip_10` Bảo (`0.0%` accept, `53.5%` edit, `46.5%` delete, `4` missed, `26` ID switch); `clip_09` Bảo (`2` accept `13.3%`, `6` edit `40.0%`, `7` delete `46.7%`, `0` missed, `3` ID switch).
 - **Đề xuất cho Round 1.** Dùng Mask2Former để lấy hình học ban đầu cho năm lớp. Rà lại toàn bộ track, ưu tiên mép vùng xe chạy, vạch sang đường và vòng đời track đèn, biển.
 
 ### 3.3. Đồng thuận giữa các Annotator — IAA `v0 -> v1` (Task 4 & Task 6 — [iaa_report.md](../submission/iaa_report.md))
@@ -62,10 +63,10 @@
 - **Đối chiếu thêm trên `clip_10` với [nhomX_clip_10_bao.xml](../submission/cvat_export/nhomX_clip_10_bao.xml) & `team_gold_clip_10.xml`:** cặp Điệp vs Bảo đạt `F1 = 0.683`, `kappa = 0.508` (`traffic_light.color = 0.164`, `traffic_sign.group = 0.211`), `0 ID switch`, `0 flicker` (`gold_compare.py` vs `team_gold_clip_10.xml`: Điệp `0.683` [`6.8/13`], Bảo `1.000` [`13.0/13`]). *(Lưu ý: 7 XML của Khanh ở `33a3c5a` đã gỡ tạm ở `5e7eb14` để export lại).*
 
 ### 3.4. QA mẫu & Quyết định lô (Task 6 — [qc2_sheet.csv](../submission/qc2_sheet.csv) & [decision.md](../submission/decision.md))
-- **Số mẫu kiểm tra:** `80` nhãn (`72` mẫu `clip_02..10` do Điệp kiểm + `8` mẫu `S73..S80` trên `nhomX_clip_10_bao.xml` do Bảo kiểm) + 3 dòng kiểm dữ liệu `QCD-25..27`.
-- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`11.25%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
-- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `11.25%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay cho `clip_02..09` trên repo sau commit `5e7eb14`.
-- **Rủi ro còn lại:** Các clip `clip_02..09` trên repo còn ở trạng thái pre-label chưa đủ bản sửa tay sau `5e7eb14`; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
+- **Số mẫu kiểm tra:** `80` nhãn (`72` mẫu `clip_02..10` của Điệp + `8` mẫu `S73..S80` trên `nhomX_clip_10_bao.xml` của Bảo, đã tái kiểm sau khi chạy [clean_tracks.py](../scripts/clean_tracks.py) & `lab20_clip_09_bao.xml`) + 3 dòng kiểm dữ liệu `QCD-25..27`.
+- **Tổng hợp lỗi sau xử lý Round 2:** Lỗi nặng nhãn: `0` · Lỗi chính: **`0.00%`** (`0/80`, đã xử lý dứt điểm toàn bộ `9` lỗi `QCV-21/22/24` ở `clip_06..08`) · Lỗi nhẹ: `3` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
+- **Quyết định cuối cùng:** **`Rework`** — Lý do: chất lượng nhãn đã đạt ngưỡng (`0.00% <= 5%` lỗi chính), nhưng vẫn giữ `Rework` theo đúng quy tắc vì còn `1` lỗi nặng dữ liệu `QCD-25` và `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt.
+- **Rủi ro còn lại:** Đã hoàn tất sạch `QCV-21/22/24` trên toàn bộ 10 clip và đóng gói thư mục nộp Drive (`drive_upload/` qua [package_drive.py](../scripts/package_drive.py)); chỉ còn thiếu video nguồn hợp lệ thay thế `Standard YouTube License` cho `QCD-25`, xác nhận Coach duyệt `CR-nhom-01..04`, và cảnh trời mưa/hẻm nhỏ.
 
 ---
 

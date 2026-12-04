@@ -21,7 +21,9 @@ Day20/
 │   ├── iaa_video.py                # Đo IAA (F1, polyline px, kappa, ID switch, flicker)
 │   ├── prelabel_acceptance.py      # Đếm accept / edit / delete / missed + ID switch pre-label
 │   ├── check_tracks.py             # Quét tự động QCV-21..24
+│   ├── clean_tracks.py             # Sửa tự động QCV-21/22/24 & tạo bản sạch clip_02..09
 │   ├── gold_compare.py             # So team-gold + kiểm ngưỡng Release / Hold / Rework
+│   ├── package_drive.py            # Đóng gói trọn bộ 9 mục + frames/ vào drive_upload/
 │   └── selftest.py                 # Tự kiểm tra toàn bộ pipeline script
 ├── data/
 │   ├── SbNITwKd7l0.mp4, bandem.mp4 # Video gốc (được .gitignore bỏ qua, KHÔNG nộp)
@@ -74,7 +76,9 @@ Day20/
 .\.venv\Scripts\python.exe .\scripts\prelabel_acceptance.py --pre pre.xml --post post.xml
 .\.venv\Scripts\python.exe .\scripts\iaa_video.py --a ann1.xml --b ann2.xml
 .\.venv\Scripts\python.exe .\scripts\check_tracks.py --input clip.xml
+.\.venv\Scripts\python.exe .\scripts\clean_tracks.py --input pre.xml --output clean.xml
 .\.venv\Scripts\python.exe .\scripts\gold_compare.py --gold team-gold.xml --preds ann1.xml ann2.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv
+.\.venv\Scripts\python.exe .\scripts\package_drive.py
 ```
 
 *(Nếu cần cài lại từ đầu trên máy thành viên khác: `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt`.)*

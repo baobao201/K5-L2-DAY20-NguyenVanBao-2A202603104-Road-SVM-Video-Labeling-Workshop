@@ -55,7 +55,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe .\scripts\check_tracks.py --input clip_02.xml --clip-id clip_02 --reviewer Bao
 
 # 5. Task 6: So sánh với team-gold.xml và chốt Release / Hold / Rework từ qc2_sheet.csv
-.\.venv\Scripts\python.exe .\scripts\gold_compare.py --gold .\submission\cvat_export\team-gold.xml --preds kien_v1.xml diep_v1.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv
+.\.venv\Scripts\python.exe .\scripts\gold_compare.py --gold .\submission\cvat_export\team_gold_clip_10.xml --preds .\submission\cvat_export\lab20_clip_10_diep_v1.xml .\submission\cvat_export\nhomX_clip_10_bao.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv
+
+# 6. Hậu kiểm & đóng gói đủ 9 mục + frames/ vào drive_upload/ để nộp Google Drive lớp
+.\.venv\Scripts\python.exe .\scripts\clean_tracks.py --input .\submission\cvat_export\prelabel_clip_08.xml --output .\submission\cvat_export\lab20_clip_08_clean.xml
+.\.venv\Scripts\python.exe .\scripts\package_drive.py
 ```
 
 ## 5. Chạy model pre-label
