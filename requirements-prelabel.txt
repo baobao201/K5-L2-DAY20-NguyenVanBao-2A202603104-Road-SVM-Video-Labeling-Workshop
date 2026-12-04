@@ -1,0 +1,5 @@
+-r requirements.txt
+onnxruntime==1.32.0
+scipy==1.18.1
+transformers==4.57.6
+ultralytics==8.4.214

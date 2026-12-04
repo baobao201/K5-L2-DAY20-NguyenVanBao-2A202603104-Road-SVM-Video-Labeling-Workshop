@@ -37,14 +37,16 @@
   - Kết quả Coach duyệt: `[FILL: X Approve / Y Need info / Z Reject]`
 
 ### 3.2. Đánh giá Pre-label (Task 2 — [prelabel_report.md](../submission/prelabel_report.md))
-- **Model đã dùng:** `[FILL: tên model / pipeline dự phòng]` trên `[FILL: clip_XX]` (10 track đầu).
+
+- **Model và clip thử nghiệm.** Mask2Former Swin-L Mapillary Vistas chạy trên 20 frame của `clip_08`. Kết quả dưới đây dựa trên 10 track đầu trong XML model.
 
 | Accept | Edit | Delete | Missed | ID switch (trước sửa) |
 |---|---|---|---|---|
-| `[FILL]` (`[FILL]%`) | `[FILL]` (`[FILL]%`) | `[FILL]` (`[FILL]%`) | `[FILL]` | `[FILL]` |
+| 0 (0%) | 8 (80%) | 2 (20%) | Ít nhất 3 | 1 ca liền frame đã xác nhận |
 
-- **3 điểm model bỏ sót tiêu biểu:** `[FILL: tóm tắt 3 chỗ bỏ sót]`
-- **Lý do chọn pre-label cho Round 1:** `[FILL: 2 dòng]`
+- **Ba ca bỏ sót.** Vùng vạch sang đường giữa mặt đường ở frame 6–10, cụm đèn xanh bên phải ở frame 0 và vạch trắng liền lệch trái ở frame 3 của `clip_08`.
+- **Bản xuất CVAT.** 10 XML theo định dạng CVAT for video 1.1, gồm 200 frame và 334 track. `clip_01` có 14 track so với 33 track trong đầu ra của model. [Thư mục xuất CVAT](../submission/cvat_export)
+- **Đề xuất cho Round 1.** Dùng Mask2Former để lấy hình học ban đầu cho năm lớp. Rà lại toàn bộ track, ưu tiên mép vùng xe chạy, vạch sang đường và vòng đời track đèn, biển.
 
 ### 3.3. Đồng thuận giữa các Annotator — IAA `v0 -> v1` (Task 4 & Task 6 — [iaa_report.md](../submission/iaa_report.md))
 

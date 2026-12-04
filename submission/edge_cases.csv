@@ -4,3 +4,6 @@ EC-02,clip_01,f06-f10,traffic_sign,[FILL: mo ta ca kho],[FILL: lua chon Kien],[F
 EC-03,clip_01,f11-f15,traffic_light,[FILL: mo ta ca kho],[FILL: lua chon Kien],[FILL: lua chon Khanh],B,CR-nhom-03,Pending
 EC-04,[FILL: clip_XX],[FILL: fXX-fYY],[FILL: class],[FILL: mo ta ca kho],[FILL: lua chon 1],[FILL: lua chon 2],[FILL: A/B/C],,N/A
 EC-05,[FILL: clip_XX],[FILL: fXX-fYY],[FILL: class],[FILL: mo ta ca kho],[FILL: lua chon 1],[FILL: lua chon 2],[FILL: A/B/C],,N/A
+EC-06,clip_08,f07-f11,crosswalk,Vung vach sang duong chinh o giua mat duong bi sot trong CVAT frame 6-10,,,,,Pending prelabel review
+EC-07,clip_08,f01,traffic_light,CVAT frame 0 thieu box rieng cho den xanh ben phai. Box bien ID 7 chong len bong den,,,,,Pending prelabel review
+EC-08,clip_08,f04,lane,CVAT frame 3 thieu polyline cho vach trang lien o giua lech trai gan xe den,,,,,Pending prelabel review

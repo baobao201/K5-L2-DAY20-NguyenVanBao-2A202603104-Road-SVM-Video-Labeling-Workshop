@@ -2,6 +2,8 @@
 
 Tất cả file xuất từ CVAT phải dùng định dạng **CVAT for video 1.1** (`.xml`).
 
+Các file `prelabel_clip_01.xml` đến `prelabel_clip_10.xml` là bản xuất Task 2 từ project `day20` ngày 04/12/2026. Xem số track và kết quả quét QC trong [báo cáo pre-label](../prelabel_report.md#5-kết-quả-xuất-10-clip-từ-cvat).
+
 ## Quy ước đặt tên file
 
 - **Overlap clip (`clip_01`):**
