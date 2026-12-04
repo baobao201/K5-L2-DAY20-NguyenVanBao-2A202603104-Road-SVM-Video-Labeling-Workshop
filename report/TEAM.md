@@ -37,7 +37,7 @@
 ### Bước 0 · Thu thập 10 video, tách ~200 frame & lên CVAT
 - [ ] **Bảo:** Thu thập `clip_01` (chọn đoạn có tình huống khó để tạo bất đồng thật làm overlap) và `clip_02`.
 - [ ] **Kiên:** Thu thập `clip_03`, `clip_04`, `clip_05` (ưu tiên giao lộ có đèn, vạch kẻ đường).
-- [x] **Khanh:** Thu thập `clip_06`, `clip_07`, `clip_08` (ưu tiên đoạn nhiều biển báo, đường đông).
+- [ ] **Khanh:** Còn lỗi QCD-25 về nguồn. Đã thu thập `clip_06`, `clip_07`, `clip_08` (ưu tiên đoạn nhiều biển báo, đường đông).
 - [ ] **Điệp:** Thu thập `clip_09`, `clip_10` (ưu tiên hẻm/vạch mờ) và kiểm tra lại nguồn, giấy phép, độ phân giải cả 10 clip.
 - [ ] **Bảo:** Chạy kiểm tra đủ 10 clip (~200 frame, mỗi clip ~20 frame) và tải lên CVAT ở chế độ video (`frame step 1`, bật track + interpolation).
 
@@ -53,7 +53,7 @@
 - [ ] **Điệp:** Tổng hợp bảng số liệu, ghi **3 chỗ model bỏ sót** và 2 dòng lý do chọn pre-label cho Round 1 -> xuất `prelabel_report.md`.
 
 ### Task 3 · Round 1 gán độc lập (35 phút · CVAT video 1.1)
-- [x] **Kiên & Khanh:** Làm `clip_01` (overlap) **trước và ngồi tách/không trao đổi**, sau đó làm 3 clip riêng mỗi người (`clip_02..04` và `clip_05..07`). Export đúng quy ước tên: `team_clip_annotator.xml`. *(Đã xong toàn bộ phần của Khanh: `lab20_clip_01/10_khanh_v0.xml` & `lab20_clip_05..07_khanh.xml`; còn chờ Kiên).*
+- [ ] **Kiên & Khanh:** Làm `clip_01` (overlap) **trước và ngồi tách/không trao đổi**, sau đó làm 3 clip riêng mỗi người (`clip_02..04` và `clip_05..07`). Export đúng quy ước tên: `team_clip_annotator.xml`. Bộ Khanh đã dựng lại với AI. Còn thiếu cặp Round 1 độc lập.
 - [ ] **Điệp:** Gán `clip_08`, `clip_09`, xong quay sang kiểm chéo clip riêng của Kiên & Khanh và ghi lỗi theo mã QC.
 - [ ] **Bảo:** Gán `clip_10`, giữ đồng hồ tiến độ, gom file export vào `cvat_export/`. *Nếu trễ quá 5 phút ở Task 3: Bảo quyết định cắt bớt clip riêng, tuyệt đối không cắt `clip_01` overlap.*
 
@@ -69,7 +69,7 @@
 
 ### Task 6 · Round 2 (Đổi vai), QA mẫu & Quyết định (25 phút)
 - [ ] **Điệp & Kiên (10'):** Sửa độc lập các track trên `clip_01` bị ảnh hưởng bởi guideline v1, export file XML bản v1.
-- [x] **Khanh:** Chốt `guideline_v1.pdf` + `changelog.md` (mỗi dòng trỏ đúng `cr_id`), chạy lại `iaa_video.py` v1 (cặp Khanh vs Điệp trên 2 overlap clip), hoàn thiện `iaa_report.md` (bảng so sánh `v0 -> v1`).
+- [ ] **Khanh:** Đã xuất bản chờ duyệt và đo lại v1. Còn thiếu IAA v0 độc lập và Coach Approve để chốt. Phân công: chốt `guideline_v1.pdf` + `changelog.md` (mỗi dòng trỏ đúng `cr_id`), chạy lại `iaa_video.py` v1 (cặp Khanh vs Điệp trên 2 overlap clip), hoàn thiện `iaa_report.md` (bảng so sánh `v0 -> v1`).
 - [ ] **Bảo (10'):** Adjudicate `clip_01` thành `team-gold.xml`; lấy mẫu **>= 60 nhãn** từ clip riêng chấm vào `qc2_sheet.csv` (đủ mã QC1-01..12, QC2-13..20 và `QCV-21..24`; chạy thêm `check_tracks`/`gold_compare` nếu có); viết `decision.md` đúng mẫu 5 dòng.
 
 ### Task 7 · Slide & Present (10 phút chuẩn bị · 4 phút trình bày + 1 phút Q&A)
@@ -116,3 +116,12 @@
   - `QCV-22` (**chính**): Không flicker — chỉ đổi thuộc tính tại đúng frame vật thể đổi thật.
   - `QCV-23` (**nhẹ**): Hình học polyline/polygon mượt, không giật `> 10 px` giữa 2 frame liền kề (không do chuyển động xe).
   - `QCV-24` (**chính**): Vòng đời track đúng lúc vào/ra khung hình; khi bị che dùng thuộc tính `occluded`.
+
+## Rà soát sau khi thay XML của Khanh
+
+Bảy XML mang tên Khanh được gán lại bán tự động từ frame gốc sau khi bộ cũ bị rút. Tên tệp chỉ phần việc được giao. Hai bản v0 là bản dựng lại hồi cứu từ cùng lượt rà ảnh, chưa có cặp người gán độc lập của Round 1. Bản v1 áp dụng ngưỡng chiều cao 12 px khi mở track đèn và biển.
+
+- Task 1: [pilot dựng lại trên clip_07, CVAT frame 0](../submission/evidence/pilot-khanh-clip07-f00.jpg). Hai biển bên trái cùng cột có 2 box. Chưa có bằng chứng về buổi pilot ban đầu.
+- Task 2: ID 5–9 trên clip_08 có 4 sửa và 1 xóa.
+- Task 4–7: [phép đo mới](../submission/iaa_report.md), [ảnh cho cả 4 CR](../submission/cr_forms.md) và [slide](../submission/present.pdf).
+- Exit ticket/Retro: chưa có biên nhận cá nhân. Câu hỏi cụ thể của Form chưa có trong repo. Retro của nhóm ở REPORT.md.

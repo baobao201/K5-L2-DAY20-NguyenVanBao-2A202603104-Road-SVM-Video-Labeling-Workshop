@@ -1,4 +1,4 @@
-# Guideline v1 — Road v2.0 (Bản cập nhật sau Triage & Coach Approve)
+# Guideline v1 — Road v2.0 (Bản cập nhật sau Triage · chờ Coach duyệt)
 
 **Phiên bản:** `v1` · **Ngày:** 2026-12-04 · **Guideline Owner (Round 2):** Khanh  
 **Tham chiếu thay đổi:** [changelog.md](changelog.md) & [cr_forms.md](cr_forms.md) (`CR-nhom-01..04`; bản `v1` đã áp dụng cho 2 overlap clip và `clip_05..07`, chờ Coach bấm `Approve` chính thức trên Sheet lớp).
@@ -35,7 +35,7 @@
 
 ---
 
-## 3. Quy tắc bổ sung từ Edge Case Registry được duyệt
+## 3. Quy tắc bổ sung từ các Form chờ duyệt
 
 - **`CR-nhom-01` (`drivable`):** Vẽ 1 polygon bao tất cả các làn cùng chiều theo nguyên tắc *"đi được nếu đường trống"*, **trùm xuyên qua xe cộ phía trước** (không khoét lỗ quanh xe, cạnh trên dừng theo mặt đường ước lượng từ 2 bên lề); **không bao gồm** làn ngược chiều (dừng tại mép dải phân cách cứng hoặc tim vạch vàng), vỉa hè và dải đỗ xe cố định sát lề.
 - **`CR-nhom-02` (`traffic_sign`):** Mỗi biển trên cùng cột có 1 box riêng (biển phụ bên dưới gán `group=auxiliary`). Chỉ gán biển có mặt trước hướng về camera cao `>= 12 px`; **không gán** biển quay lưng (`back-facing`) không đọc được mặt trước.

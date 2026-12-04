@@ -12,12 +12,12 @@
 |---|---:|---:|---:|---:|---:|
 | Pilot `clip_08` (10 track đầu) | `0` (`0.0%`) | `8` (`80.0%`) | `2` (`20.0%`) | `>= 3` | `1` (`#50→#57` f7→f8) |
 | Review `clip_01` (10 track đầu / 12 active) | `0` (`0.0%`) | `7` (`70.0%` / `58.3%`) | `3` (`30.0%` / `41.7%`) | `0` | `0` |
-| `clip_10` (đêm · 71 track — Khanh) | `0` (`0.0%`) | `32` (`45.1%`) | `39` (`54.9%`) | `2` | **`21`** |
-| `clip_10` (đêm · 71 track — Bảo) | `0` (`0.0%`) | `38` (`53.5%`) | `33` (`46.5%`) | `4` | **`26`** |
-| `clip_09` (ngày · 15 track — Bảo) | `2` (`13.3%`) | `6` (`40.0%`) | `7` (`46.7%`) | `0` | **`3`** |
-| Review `clip_05..07` (43 track — Khanh) | `0` (`0.0%`) | `24` (`55.8%`) | `19` (`44.2%`) | `2` (`clip_05` crosswalk, `clip_06` lane) | **`10`** (`1` / `5` / `4`) |
+| Review đêm `clip_10` (71 track — Điệp) | `3` (`4.2%`) | `36` (`50.7%`) | `32` (`45.1%`) | `3` (`crosswalk` + 2 đèn xanh) | **`25`** |
+| Review đêm `clip_10` (71 track — Bảo) | `0` (`0.0%`) | `38` (`53.5%`) | `33` (`46.5%`) | `4` | **`26`** |
+| Review đêm `clip_10` (71 track — Khanh mới) | `0` (`0.0%`) | `20` (`28.2%`) | `51` (`71.8%`) | `2` | **`13`** |
+| Review `clip_09` (15 track — Bảo) | `2` (`13.3%`) | `6` (`40.0%`) | `7` (`46.7%`) | `0` | **`3`** |
 
-- **3 điểm model bỏ sót tiêu biểu (`clip_08`):** `crosswalk` giữa đường (`f6–f10`), `traffic_light` xanh phải (`f0`), `lane` trắng liền lệch trái (`f3`). Cảnh đêm `clip_10` sót thêm 2 cụm đèn xanh suốt 20 frame (`#12`, `#13`) và 1 `crosswalk` (`#11`).
+- **3 điểm model bỏ sót tiêu biểu (`clip_08`):** `crosswalk` giữa đường (`f6–f10`), `traffic_light` xanh phải (`f0`), `lane` trắng liền lệch trái (`f3`). Cảnh đêm `clip_10` sót thêm 2–4 cụm đèn và `crosswalk`.
 
 ---
 
@@ -28,24 +28,23 @@
 |---|---|---|
 | **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead (`clip_09`, cắt 10 clip, `guideline_v0`) | Reviewer / QA (`nhomX_clip_10_bao.xml`, `lab20_clip_09_bao.xml`, `clip_02..08_clean.xml`, `team_gold`, QA 80 mẫu, đóng gói `drive_upload/`, chốt `decision.md`) |
 | **Kiên** | Annotator 1 (chạy pre-label 10 clip + `clip_01`, `clip_10`, `clip_02..04`) | Annotator (sửa độc lập `clip_01`, `clip_10` theo v1) |
-| **Khanh** | Annotator 2 (hoàn thành `clip_01/10 v0` & `clip_05..07`, 0 `QCV-21/22/24`) | Guideline Owner + Data Lead (`clip_01/10 v1`, `guideline_v1.pdf`, `changelog`, IAA `v0->v1`, `present.pdf`) |
+| **Khanh** | Annotator 2 (gán lại 5 clip bán tự động từ frame gốc, v0 là bản hồi cứu) | Guideline Owner + Data Lead (`clip_01/10 v1`, `guideline_v1.pdf`, `changelog`, `iaa_report.md`, `present.pdf`) |
 | **Điệp** | Reviewer / QA (`clip_08`, `prelabel_report.md`, `edge_cases.csv`, chấm 72 mẫu `qc2_sheet.csv`) | Annotator (hoàn thành sửa tay `lab20_clip_01_diep_v1.xml` & `lab20_clip_10_diep_v1.xml`) |
 
 ---
 
-## Slide 3 — Đồng thuận `v0 -> v1` trên 2 Overlap Clip *(Phụ trách: Khanh)*
-- **Công cụ:** `iaa_video.py` (Hungarian `IoU >= 0.5`) đo **cặp người–người (Khanh vs Điệp)** trên **40 frame** (`clip_01` ngày + `clip_10` đêm).
+## Slide 3 — Đối chiếu nhãn v1 *(Phụ trách: Khanh)*
+- Trên 40 frame, so bản Khanh (bán tự động từ frame gốc) với XML `v1` của Điệp: `F1 clip_01 = 0.577`, `clip_10 = 0.484`, `micro-F1 = 0.512` (`136` cặp khớp). Chưa có IAA `v0` độc lập để tính mức tăng.
 
-| Chỉ số (Khanh vs Điệp) | `clip_01` `v0` | `clip_01` `v1` | `clip_10` `v0` | `clip_10` `v1` | Gộp 2 clip `v0 → v1` |
-|---|---:|---:|---:|---:|---:|
-| **F1 tổng thể (`IoU >= 0.5`)** | `0.455` | **`0.903`** (`+0.448`) | `0.249` | **`0.859`** (`+0.610`) | Micro **`0.309 → 0.870`** (`+0.561`) |
-| — `drivable` / `crosswalk` | `1.000` / `0.350` | `1.000` / **`1.000`** | `1.000` / `0.077` | `1.000` / **`0.875`** | Macro `0.352 → 0.881` |
-| — `traffic_light` / `traffic_sign` | N/A / `0.232` | N/A / **`0.781`** | `0.216` / `0.111` | **`0.809`** / **`0.877`** | Tăng mạnh nhờ `CR-nhom-02/03` |
-| **Độ lệch polyline (px)** | `N/A` (`lane F1=0`) | `N/A` *(bỏ vạch `< 20%`)* | `N/A` *(không có `lane`)* | `N/A` *(không có `lane`)* | `CR-nhom-04` loại vạch mờ giả |
-| **Cohen's kappa (gộp 2 clip)** | `1.000` (`n=8`) | `1.000` (`n=25`) | `0.647` (`đèn 0.379`) | **`0.805`** (`đèn 1.000`) | **`0.715 → 0.834`** (`biển 0.124` đêm) |
-| **ID switch / Flicker** | `0` / `0` | `0` / `0` | `1` / `0` | **`0`** / `0` | Tổng ID switch `1 → 0` |
+| Chỉ số (Khanh v1 vs Điệp v1) | `clip_01` | `clip_10` |
+|---|---:|---:|
+| F1 (`IoU >= 0.5`) | `0.577` | `0.484` |
+| Cohen's kappa thuộc tính | `1.000` (`n=24`) | `0.564` (`đèn 1.000`, `biển 0.091`) |
+| Cặp khớp | `47` | `89` |
+| ID switch / flicker | `0 / 0` | `0 / 0` |
+| Độ lệch polyline | N/A | N/A |
 
-- **3 điểm đồng thuận thấp nhất & bổ sung đối chiếu `clip_10`:** (1) `crosswalk` (`0.350/0.077` → `1.000/0.875`) nhờ `CR-nhom-04`; (2) `traffic_sign` (`0.232/0.111` → `0.781/0.877`) nhờ `CR-nhom-02`; (3) `traffic_light` đêm (`F1 0.216`, `kappa 0.379` → `0.809`, `1.000`). Ngoài ra cặp Điệp vs Bảo trên `clip_10` (`nhomX_clip_10_bao.xml`) đạt `F1 = 0.683`, `kappa = 0.508`, `0 ID switch`, `0 flicker` *(so với `team_gold_clip_10.xml`: Điệp `0.683`, Bảo `1.000`; XML Khanh ở `33a3c5a` tạm gỡ ở `5e7eb14` để export lại)*.
+- **Đối chiếu thêm Điệp vs Bảo trên `clip_10` (`nhomX_clip_10_bao.xml`):** `F1 = 0.683`, `kappa = 0.508`, `0 ID switch`, `0 flicker` *(so với `team_gold_clip_10.xml`: Điệp `0.683`, Bảo `1.000`)*. Cần rà `crosswalk` ở cả hai clip và `traffic_light` ở `clip_10`.
 
 ---
 
@@ -59,4 +58,4 @@
 ## Slide 5 — Quyết định lô & Bài học *(Phụ trách: Bảo)*
 - **QA mẫu (`qc2_sheet.csv`):** `80` nhãn kiểm (`≥ 60`) · Lỗi nặng nhãn: `0` · Lỗi chính: **`0.00%`** (`0/80`, sau khi chạy `clean_tracks.py` & review `clip_09` xử lý dứt điểm toàn bộ `9` lỗi `QCV-21/22/24` ở `clip_06..08`) · Lỗi nhẹ: `3` (`QCV-23`) · Lỗi dữ liệu QCD: **`1 nặng (QCD-25)`**, `QCD-26 PASS`, `QCD-27 PASS`.
 - **Quyết định:** **`Rework`** — Chất lượng nhãn đạt chuẩn (`0.00% ≤ 5%` lỗi chính), nhưng vẫn giữ `Rework` theo quy tắc do còn `1` lỗi nặng dữ liệu (`QCD-25`) và `7` ca biên B/C chờ Coach duyệt.
-- **1 bài học cốt lõi:** Sau khi siết `CR-nhom-01..04` và chạy hậu kiểm `clean_tracks.py`, đồng thuận tăng mạnh (`0.309 → 0.870` Khanh–Điệp; `0.683` Điệp–Bảo) và lỗi chính nhãn giảm từ `12.50% → 0.00%` — cho thấy điểm nghẽn thực sự nằm ở khâu chuẩn bị nguồn `QCD-25` ngay từ Task 0.
+- **Bài học cốt lõi:** Phải đo từng lớp và rà nhãn trên ảnh thật thay vì nhìn tổng điểm. Trên cảnh đêm `clip_10`, pre-label tạo **71 track / 13–26 ID switch** (`kappa = 0.000`); khi đối chiếu `v1`, `drivable` đạt `F1 = 1.000` nhưng `crosswalk` Khanh–Điệp chỉ `0.150 / 0.000` và Điệp–Bảo đạt `F1 = 0.683` (`kappa = 0.508`), trong khi hậu kiểm `clean_tracks.py` đưa lỗi chính mẫu QA về `0.00%` — chứng minh điểm nghẽn chính là khâu nguồn `QCD-25` ngay từ Task 0.
