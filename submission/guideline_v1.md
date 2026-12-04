@@ -1,7 +1,7 @@
 # Guideline v1 — Road v2.0 (Bản cập nhật sau Triage & Coach Approve)
 
 **Phiên bản:** `v1` · **Ngày:** 2026-12-04 · **Guideline Owner (Round 2):** Khanh  
-**Tham chiếu thay đổi:** Xem [changelog.md](changelog.md) *(chỉ giữ lại các mục ứng với `cr_id` đã được Coach bấm `Approve` trước khi xuất `guideline_v1.pdf`)*.
+**Tham chiếu thay đổi:** [changelog.md](changelog.md) & [cr_forms.md](cr_forms.md) (`CR-nhom-01..04`; bản `v1` đã áp dụng cho 2 overlap clip và `clip_05..07`, chờ Coach bấm `Approve` chính thức trên Sheet lớp).
 
 ---
 

@@ -50,26 +50,26 @@
 
 ### 3.3. Đồng thuận giữa các Annotator — IAA `v0 -> v1` (Task 4 & Task 6 — [iaa_report.md](../submission/iaa_report.md))
 
-| Chỉ số (2 overlap clip: `clip_01` ngày + `clip_10` đêm) | `clip_01` `v0` (thô vs Điệp) | `clip_01` `v1` (CVAT vs Điệp) | `clip_10` đêm (CVAT vs Điệp) | Gộp 2 clip (micro) |
-|---|---|---|---|---|
-| F1 (`IoU >= 0.5`) | `0.474` | `0.740` (`+0.266`) | `0.354` | `0.387 → 0.457` (`+0.070`) |
-| Độ lệch polyline (px) | `N/A` (`lane F1=0`) | `N/A` (`lane F1=0`) | `N/A` (không có `lane`) | — |
-| Cohen's kappa theo thuộc tính | `0.000` (`n=23`) | `0.000` (`n=27`) | `0.000` (`color n=15`, `group n=50`) | `0.000` |
-| ID switch (cặp đối chiếu) | `0` | `0` | `0` *(25 ID switch trước sửa)* | `0` |
-| Flicker rate | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` |
+| Chỉ số (Khanh vs Điệp trên 2 overlap clip) | `clip_01` `v0` | `clip_01` `v1` | `clip_10` `v0` | `clip_10` `v1` | Gộp 2 clip (`v0 -> v1`) |
+|---|---|---|---|---|---|
+| F1 (`IoU >= 0.5`) | `0.455` | **`0.903`** (`+0.448`) | `0.249` | **`0.859`** (`+0.610`) | Micro **`0.309 → 0.870`** (`+0.561`) |
+| Độ lệch polyline (px) | `N/A` (`lane F1=0`) | `N/A` *(bỏ `< 20%`)* | `N/A` *(không có `lane`)* | `N/A` *(không có `lane`)* | Macro `0.352 → 0.881` |
+| Cohen's kappa theo thuộc tính | `1.000` (`n=8`) | `1.000` (`n=25`) | `0.647` (`đèn 0.379`) | **`0.805`** (`đèn 1.000`) | **`0.715 → 0.834`** (`biển 0.124` đêm) |
+| ID switch (cặp đối chiếu) | `0` | `0` | `1` *(25 nội bộ pre-label)* | **`0`** | **`1 → 0`** |
+| Flicker rate | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` |
 
-- **3 điểm đồng thuận thấp nhất:** (1) `lane` ở `clip_01` (`F1 = 0.000`) & `traffic_light` ban đêm ở `clip_10` (`F1 = 0.164`); (2) thuộc tính `traffic_sign.group` & `traffic_light.color` (`kappa = 0.000`) do bản pre-label giữ 100% giá trị mặc định; (3) `crosswalk` đêm (`F1 = 0.182`) và `traffic_sign` (`F1 = 0.574` ngày / `0.415` đêm) do khác biệt ngưỡng biển nhỏ/quay lưng.
+- **3 điểm đồng thuận thấp nhất:** (1) `crosswalk` (`0.350/0.077` → `1.000/0.875`) do `v0` cắt ngắn vùng bị xe che; (2) `traffic_sign` (`0.232/0.111` → `0.781/0.877`) & `kappa traffic_sign.group = 0.124` ở `clip_10` `v1` do bất đồng biển cấm đỗ `#9/#14` ban đêm; (3) `traffic_light` đêm (`F1 0.216`, `kappa 0.379` → `0.809`, `1.000`) do quầng `bloom` và hộp đếm giây.
 
 ### 3.4. QA mẫu & Quyết định lô (Task 6 — [qc2_sheet.csv](../submission/qc2_sheet.csv) & [decision.md](../submission/decision.md))
 - **Số mẫu kiểm tra:** `72` nhãn (`8` mẫu/clip trên `clip_02..clip_09` + 8 mẫu trên bản sửa tay `lab20_clip_10_diep_v1.xml`, `reviewer = Diep`) + 3 dòng kiểm dữ liệu `QCD-25..27`.
-- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`12.50%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
-- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính `12.50%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và thiếu XML sửa tay của annotator thứ 2 + `team-gold.xml`.
-- **Rủi ro còn lại:** Các clip riêng (`clip_02..09`) còn ở trạng thái pre-label chưa rà hết thuộc tính `traffic_sign.group` (`607/607` mặc định `indication`); chưa thay 9 clip `Standard YouTube License` và điền nguồn thật cho `clip_10`; chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
+- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`12.50%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`; trong đó Khanh đã sửa sạch các lỗi `S33`, `S34`, `S41`, `S44` trong `lab20_clip_05..07_khanh.xml` với `0 QCV-21/22/24`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
+- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `12.50%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay của `clip_02..04, 08..09` + `team-gold.xml`.
+- **Rủi ro còn lại:** Các clip `clip_02..04, 08..09` còn ở trạng thái pre-label chưa rà hết thuộc tính và tracking; chưa có `team-gold.xml`; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
 
 ---
 
 ## 4. Bài học & Retro cuối buổi
 
-1. **Chỉ số bất ngờ nhất với nhóm & lý do:** `Cohen's kappa = 0.000` (cả `traffic_sign.group` và `traffic_light.color`) dù `drivable` đạt `F1 = 1.000`, và trên cảnh đêm `clip_10` model tạo tới **71 track / 25 ID switch** (phải xóa 45.1% và sửa 50.7%) — cho thấy F1 hình học không phản ánh đúng chất lượng thuộc tính và tracking theo thời gian.
+1. **Chỉ số bất ngờ nhất với nhóm & lý do:** Trên pre-label, `Cohen's kappa = 0.000` (cả `traffic_sign.group` và `traffic_light.color`) dù `drivable` đạt `F1 = 1.000`, và ở cảnh đêm `clip_10` model tạo tới **71 track / 25 ID switch** (phải xóa 45.1% và sửa 50.7%). Khi gán nhãn người thật độc lập (`Khanh vs Điệp`), chuẩn hóa `v0 -> v1` nâng `F1 micro` từ `0.309 -> 0.870` và `kappa` gộp từ `0.715 -> 0.834`, nhưng vẫn làm lộ điểm bất đồng `traffic_sign.group kappa = 0.124` trên `clip_10` — cho thấy F1 hình học không phản ánh hết chất lượng thuộc tính và tracking theo thời gian.
 2. **Quy tắc đổi nhiều nhất giữa `v0` và `v1`:** Quy tắc phạm vi vùng `drivable` (`CR-nhom-01`: trùm xuyên xe cùng chiều, dừng cứng tại dải phân cách/vạch đôi vàng), quy tắc tách cụm biển + loại biển quay lưng (`CR-nhom-02`), và quy tắc đèn đêm không ôm quầng sáng `bloom` / bộ đếm giây (`CR-nhom-03`).
 3. **Nếu thu thập lại dữ liệu, nhóm sẽ thay đổi gì (nguồn, loại cảnh, cách chọn overlap clip):** (a) **Nguồn:** Mỗi thành viên tự quay hoặc xin camera hành trình có xác nhận đồng ý đủ **10 video khác nhau** (hoặc lọc đúng YouTube Creative Commons CC BY) để đạt `QCD-25 PASS` ngay từ Task 0 thay vì cắt 9 clip từ 1 video `Standard YouTube License`; (b) **Loại cảnh:** Bổ sung ít nhất 2 clip **hẻm nhỏ/không vạch** và 1 clip trời mưa/mặt đường ướt cho đủ 4 loại cảnh bắt buộc; (c) **Overlap clip:** Giữ chiến lược chọn 2 clip tương phản (1 giao lộ ban ngày có vạch mờ/biển chồng + 1 giao lộ ban đêm lóa đèn), nhưng cắt sớm để cả 2 annotator hoàn thành độc lập trước khi đo IAA.

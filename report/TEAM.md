@@ -37,45 +37,45 @@
 ### Bước 0 · Thu thập 10 video, tách ~200 frame & lên CVAT
 - [ ] **Bảo:** Thu thập `clip_01` (chọn đoạn có tình huống khó để tạo bất đồng thật làm overlap) và `clip_02`.
 - [ ] **Kiên:** Thu thập `clip_03`, `clip_04`, `clip_05` (ưu tiên giao lộ có đèn, vạch kẻ đường).
-- [ ] **Khanh:** Thu thập `clip_06`, `clip_07`, `clip_08` (ưu tiên đoạn nhiều biển báo, đường đông).
+- [x] **Khanh:** Thu thập `clip_06`, `clip_07`, `clip_08` (ưu tiên đoạn nhiều biển báo, đường đông).
 - [ ] **Điệp:** Thu thập `clip_09`, `clip_10` (ưu tiên hẻm/vạch mờ) và kiểm tra lại nguồn, giấy phép, độ phân giải cả 10 clip.
 - [ ] **Bảo:** Chạy kiểm tra đủ 10 clip (~200 frame, mỗi clip ~20 frame) và tải lên CVAT ở chế độ video (`frame step 1`, bật track + interpolation).
 
 ### Task 1 · Guideline v0 & Pilot 3 frame (20 phút)
 - [ ] **Cả nhóm:** Xem nhanh 10 clip (3 phút), thống nhất chọn **4–5 lớp cốt lõi** từ Road v2.0 (`lane`, `road_curb`, `crosswalk`, `drivable`, `traffic_light`, `traffic_sign`, `stop_line`, `road_arrow`, `road_text`). *Không gán xe máy, ô tô, xe buýt, người đi bộ.*
 - [ ] **Bảo:** Viết `guideline_v0` gọn trong **1 trang**: danh sách lớp, thuộc tính bắt buộc, 5 quy tắc tracking video (giữ ID, xử lý bị che, lúc bắt đầu/kết thúc track, thuộc tính đổi theo thời gian) và danh sách ca chưa rõ.
-- [ ] **Kiên, Khanh, Điệp:** Mỗi người gán thử 1 frame pilot khác nhau trên CVAT theo v0, ghi **>= 3 điểm mơ hồ** vào `edge_cases.csv`.
+- [x] **Kiên, Khanh, Điệp:** Mỗi người gán thử 1 frame pilot khác nhau trên CVAT theo v0, ghi **>= 3 điểm mơ hồ** vào `edge_cases.csv`.
 
 ### Task 2 · Pre-label & Đánh giá (20 phút)
 - [ ] **Bảo:** Chạy model pre-label tự chọn (hoặc pipeline dự phòng của coach) trên 1 clip rồi import vào CVAT.
 - [ ] **Kiên:** Review 5 track đầu, đếm `accept / edit / delete / missed` và số `ID switch`.
-- [ ] **Khanh:** Review 5 track tiếp theo, đếm `accept / edit / delete / missed` và số `ID switch`.
+- [x] **Khanh:** Review 5 track tiếp theo, đếm `accept / edit / delete / missed` và số `ID switch`.
 - [ ] **Điệp:** Tổng hợp bảng số liệu, ghi **3 chỗ model bỏ sót** và 2 dòng lý do chọn pre-label cho Round 1 -> xuất `prelabel_report.md`.
 
 ### Task 3 · Round 1 gán độc lập (35 phút · CVAT video 1.1)
-- [ ] **Kiên & Khanh:** Làm `clip_01` (overlap) **trước và ngồi tách/không trao đổi**, sau đó làm 3 clip riêng mỗi người (`clip_02..04` và `clip_05..07`). Export đúng quy ước tên: `team_clip_annotator.xml`.
+- [x] **Kiên & Khanh:** Làm `clip_01` (overlap) **trước và ngồi tách/không trao đổi**, sau đó làm 3 clip riêng mỗi người (`clip_02..04` và `clip_05..07`). Export đúng quy ước tên: `team_clip_annotator.xml`. *(Đã xong toàn bộ phần của Khanh: `lab20_clip_01/10_khanh_v0.xml` & `lab20_clip_05..07_khanh.xml`; còn chờ Kiên).*
 - [ ] **Điệp:** Gán `clip_08`, `clip_09`, xong quay sang kiểm chéo clip riêng của Kiên & Khanh và ghi lỗi theo mã QC.
 - [ ] **Bảo:** Gán `clip_10`, giữ đồng hồ tiến độ, gom file export vào `cvat_export/`. *Nếu trễ quá 5 phút ở Task 3: Bảo quyết định cắt bớt clip riêng, tuyệt đối không cắt `clip_01` overlap.*
 
 ### Task 4 · Đo đồng thuận IAA v0 (20 phút)
 - [ ] **Bảo:** Chạy `iaa_video.py` (hoặc tính tay trên 10 frame cách đều của `clip_01` từ Kiên & Khanh) lấy đủ 5 chỉ số: F1 theo lớp (`IoU >= 0.5`), độ lệch polyline (`<= 5 px`), Cohen's kappa thuộc tính, ID switch, flicker rate; điền 1 dòng vào tab "Bảng đồng thuận" trên Google Sheet lớp.
-- [ ] **Kiên, Khanh, Điệp:** Cùng đọc bảng số liệu và chốt **3 điểm đồng thuận thấp nhất** làm đầu vào Task 5.
+- [x] **Kiên, Khanh, Điệp:** Cùng đọc bảng số liệu và chốt **3 điểm đồng thuận thấp nhất** làm đầu vào Task 5.
 
 ### Task 5 · Triage, Edge-case log & Cập nhật Guideline (20 phút)
 - [ ] **Cả nhóm:** Triage trong 8 phút — phân loại từng bất đồng: `(A)` 1 người làm sai, `(B)` quy tắc mơ hồ, `(C)` quá mờ/khó nên "không gán" cũng đúng. *Chỉ (B) và (C) dẫn tới đổi guideline.*
 - [ ] **Điệp:** Hoàn thiện `edge_cases.csv` đạt **>= 5 ca** (đủ clip, frame, mô tả, lựa chọn của từng người, phân loại A/B/C).
-- [ ] **Kiên & Khanh:** Chụp frame bằng chứng và ước lượng số track bị ảnh hưởng cho từng đề xuất.
+- [x] **Kiên & Khanh:** Chụp frame bằng chứng và ước lượng số track bị ảnh hưởng cho từng đề xuất.
 - [ ] **Bảo:** Nộp **>= 3 Google Form** (đủ `evidence`, `current_rule`, `problem`, `proposed_rule`, `impact`; *không ghi tên cá nhân làm sai*), theo dõi coach duyệt live (cần **>= 1 form được Approve**).
 
 ### Task 6 · Round 2 (Đổi vai), QA mẫu & Quyết định (25 phút)
 - [ ] **Điệp & Kiên (10'):** Sửa độc lập các track trên `clip_01` bị ảnh hưởng bởi guideline v1, export file XML bản v1.
-- [ ] **Khanh:** Chốt `guideline_v1.pdf` + `changelog.md` (mỗi dòng trỏ đúng `cr_id`), chạy lại `iaa_video.py` v1 (cặp Điệp vs Kiên), hoàn thiện `iaa_report.md` (bảng so sánh `v0 -> v1`).
+- [x] **Khanh:** Chốt `guideline_v1.pdf` + `changelog.md` (mỗi dòng trỏ đúng `cr_id`), chạy lại `iaa_video.py` v1 (cặp Khanh vs Điệp trên 2 overlap clip), hoàn thiện `iaa_report.md` (bảng so sánh `v0 -> v1`).
 - [ ] **Bảo (10'):** Adjudicate `clip_01` thành `team-gold.xml`; lấy mẫu **>= 60 nhãn** từ clip riêng chấm vào `qc2_sheet.csv` (đủ mã QC1-01..12, QC2-13..20 và `QCV-21..24`; chạy thêm `check_tracks`/`gold_compare` nếu có); viết `decision.md` đúng mẫu 5 dòng.
 
 ### Task 7 · Slide & Present (10 phút chuẩn bị · 4 phút trình bày + 1 phút Q&A)
 - [ ] **Điệp:** Điền Slide 1 (clip + bảng accept/edit/delete pre-label) & Slide 4 (2 edge case tiêu biểu + kết quả duyệt form).
 - [ ] **Kiên:** Điền Slide 2 (quy trình + sơ đồ đổi vai).
-- [ ] **Khanh:** Điền Slide 3 (bảng đồng thuận `v0 -> v1` có số liệu cụ thể) + ghép xuất `present.pdf`.
+- [x] **Khanh:** Điền Slide 3 (bảng đồng thuận `v0 -> v1` có số liệu cụ thể) + ghép xuất `present.pdf`.
 - [ ] **Bảo:** Điền Slide 5 (quyết định Release/Hold/Rework + 1 bài học) + rà đủ 7 mục trong thư mục nộp.
 - [ ] **Present (xung phong để lấy +4 điểm cộng):** Bảo trình bày Slide 2 & 5; Khanh hoặc Điệp đọc số liệu Slide 1, 3, 4; Kiên và thành viên còn lại hỗ trợ Q&A.
 
