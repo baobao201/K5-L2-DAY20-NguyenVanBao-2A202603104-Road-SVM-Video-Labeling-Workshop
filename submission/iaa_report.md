@@ -60,7 +60,19 @@
 
 ---
 
-## 4. Hành động tiếp theo để chốt Round 2
-- Hoàn tất xong phần của **Khanh** (`lab20_clip_01_khanh_v0/v1.xml`, `lab20_clip_10_khanh_v0/v1.xml`, `lab20_clip_05..07_khanh.xml`, `guideline_v1.pdf`, `changelog.md`, `iaa_report.md`, `present.pdf`).
-- Khi **Bảo** adjudicate `team-gold.xml` (trong đó thống nhất biển tròn `#9/#14` `clip_10` về `prohibition` và loại bỏ watermark `EC-09` khỏi `team-gold`) và **Kiên** hoàn thiện `lab20_clip_01_kien_v1.xml`, `lab20_clip_10_kien_v1.xml`, chạy:
-  - `python .\scripts\gold_compare.py --gold .\submission\cvat_export\team-gold.xml --preds .\submission\cvat_export\lab20_clip_01_khanh_v1.xml .\submission\cvat_export\lab20_clip_01_diep_v1.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv`
+## 4. Đối chiếu hiện có trên `clip_10` (Điệp vs Bảo & `team_gold_clip_10.xml`)
+
+*(Ghi chú: 7 file XML của Khanh ở commit `33a3c5a` đã được Khanh gỡ ở commit `5e7eb14` để export lại; các bảng ở mục 1–3 giữ nguyên số liệu đã đo từ `33a3c5a`. Phần dưới ghi nhận phép đo trực tiếp trên các file XML hiện có trên disk sau khi Bảo nộp [nhomX_clip_10_bao.xml](cvat_export/nhomX_clip_10_bao.xml) và chốt [team_gold_clip_01.xml](cvat_export/team_gold_clip_01.xml), [team_gold_clip_10.xml](cvat_export/team_gold_clip_10.xml)).*
+
+- **Đo `iaa_video.py` trên `clip_10` (`lab20_clip_10_diep_v1.xml` vs `nhomX_clip_10_bao.xml`):**
+  - **F1 tổng thể (`IoU >= 0.5`):** **`0.683`** (`P = 0.647`, `R = 0.724`, `TP = 163/225, 252`) — từng lớp: `drivable = 1.000`, `traffic_sign = 0.804` (`P=0.818, R=0.791`), `traffic_light = 0.558` (`P=0.513, R=0.612`), `crosswalk = 0.512` (`P=0.407, R=0.688`).
+  - **Cohen's kappa thuộc tính (tổng):** **`0.508`** — trong đó `traffic_light.color = 0.164` (`n=60`: Điệp gán `unknown` cho đèn phụ khuất/mờ, Bảo gán `red`) và `traffic_sign.group = 0.211` (`n=72`: Bảo gán thêm `prohibition` cho biển `#8`).
+  - **ID switch / Flicker:** `0` / `0` (`0` lỗi chính `QCV-21/22/24`).
+- **So với `team_gold_clip_10.xml` (`gold_compare.py`):**
+  - `lab20_clip_10_diep_v1.xml`: `F1 = 0.683` (`6.8/13` điểm theo thang tuyến tính `0.50 -> 0.85`), `kappa = 0.508`, `ID switch = 0`.
+  - `nhomX_clip_10_bao.xml`: `F1 = 1.000` (`13.0/13` điểm), `kappa = 1.000`, `ID switch = 0`.
+
+## 5. Hành động tiếp theo để chốt Round 2
+- Đã hoàn tất [nhomX_clip_10_bao.xml](cvat_export/nhomX_clip_10_bao.xml), [team_gold_clip_01.xml](cvat_export/team_gold_clip_01.xml), [team_gold_clip_10.xml](cvat_export/team_gold_clip_10.xml) và đóng gói `submission/code/`.
+- Khi Khanh re-export bộ XML mới và Kiên hoàn thiện `lab20_clip_01_kien_v1.xml`, `lab20_clip_10_kien_v1.xml`, chạy lại:
+  - `.\.venv\Scripts\python.exe .\scripts\gold_compare.py --gold .\submission\cvat_export\team_gold_clip_10.xml --preds .\submission\cvat_export\lab20_clip_10_diep_v1.xml .\submission\cvat_export\nhomX_clip_10_bao.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv`

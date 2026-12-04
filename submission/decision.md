@@ -1,5 +1,5 @@
 Nhóm: Lab20 (Bảo · Kiên · Khanh · Điệp)   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (0 tự quay xác nhận, 0 Creative Commons; 9 YouTube Standard + 1 clip đêm chờ nguồn)
-Mẫu kiểm: 72 nhãn (≥ 60) · lỗi nặng: 0 (nhãn) / 1 (QCD-25) · lỗi chính: 12.50% (9/72) · lỗi nhẹ: 4 · lỗi dữ liệu (QCD): 1 nặng (QCD-25), QCD-26 PASS, QCD-27 PASS
-Đồng thuận (Khanh vs Điệp trên clip_01 ngày + clip_10 đêm): F1 micro 0.309 → 0.870 (clip_01: 0.455 → 0.903; clip_10: 0.249 → 0.859), kappa gộp 0.715 → 0.834 (đèn 0.379 → 1.000; biển clip_10: 0.124), ID switch 1 → 0
-Quyết định: Rework — lý do: có 1 lỗi nặng dữ liệu QCD-25, tỉ lệ lỗi chính mẫu QA 12.50% (> 5%: 4 QCV-21, 4 QCV-22, 1 QCV-24 ở clip_06..08) và còn 7 ca biên B/C trong edge_cases.csv chờ Coach duyệt
-Rủi ro còn lại: Đã hoàn tất 5/10 clip của Khanh (clip_01, clip_05..07, clip_10 với 0 QCV-21/22/24) và 2 overlap của Điệp; còn clip_02..04, 08..09 ở trạng thái pre-label, thiếu team-gold.xml, thiếu nguồn hợp lệ cho QCD-25 và chưa phủ cảnh trời mưa/hẻm nhỏ
+Mẫu kiểm: 80 nhãn (≥ 60) · lỗi nặng: 0 (nhãn) / 1 (QCD-25) · lỗi chính: 11.25% (9/80) · lỗi nhẹ: 4 · lỗi dữ liệu (QCD): 1 nặng (QCD-25), QCD-26 PASS, QCD-27 PASS
+Đồng thuận (Khanh vs Điệp trên clip_01 + clip_10): F1 micro 0.309 → 0.870 (clip_01: 0.455 → 0.903; clip_10: 0.249 → 0.859), kappa gộp 0.715 → 0.834, ID switch 1 → 0; (Điệp vs Bảo trên clip_10): F1 0.683, kappa 0.508
+Quyết định: Rework — lý do: có 1 lỗi nặng dữ liệu QCD-25, tỉ lệ lỗi chính mẫu QA 11.25% (> 5%: 4 QCV-21, 4 QCV-22, 1 QCV-24 ở clip_06..08) và còn 7 ca biên B/C trong edge_cases.csv chờ Coach duyệt
+Rủi ro còn lại: Đã hoàn tất nhomX_clip_10_bao.xml, team_gold_clip_01/10.xml, 2 overlap của Điệp và submission/code/; còn clip_02..09 chưa đủ XML sửa tay (Khanh gỡ 7 XML ở 5e7eb14 để export lại), thiếu nguồn hợp lệ cho QCD-25 và chưa phủ cảnh trời mưa/hẻm nhỏ

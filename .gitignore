@@ -7,6 +7,9 @@ data/*.avi
 data/*.mov
 data/*.mkv
 data/*.webm
+data/clips/
+data/frames/
+data/contact_sheets/
 *.part
 .DS_Store
 Thumbs.db

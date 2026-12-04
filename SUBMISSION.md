@@ -26,28 +26,31 @@ Day20/
 ├── data/
 │   ├── SbNITwKd7l0.mp4, bandem.mp4 # Video gốc (được .gitignore bỏ qua, KHÔNG nộp)
 │   ├── manifest.csv                # Bảng phân bổ clip_01..clip_10, timestamp, vai Round 1
-│   ├── contact_sheets/             # Contact sheet 5x4 riêng cho từng clip
-│   ├── frames/clip_01..clip_10/    # 200 ảnh frame_0001.jpg..frame_0020.jpg (20 frame/clip)
-│   └── clips/clip_01..clip_10.mp4  # 10 clip MP4 (5 fps, 1280px) sẵn sàng nạp lên CVAT
+│   ├── contact_sheets/             # Contact sheet 5x4 (chỉ lưu local / Drive lớp, không push Git)
+│   ├── frames/clip_01..clip_10/    # 200 ảnh JPG (chỉ lưu local / Drive lớp, không push Git)
+│   └── clips/clip_01..clip_10.mp4  # 10 clip MP4 (chỉ lưu local / Drive lớp, không push Git)
 ├── report/
 │   ├── TEAM.md                     # Bảng phân công & checklist 4 thành viên
 │   └── REPORT.md                   # Báo cáo tổng hợp quá trình & số liệu toàn buổi của nhóm
 └── submission/                     # >>> THƯ MỤC ĐÓNG GÓI NỘP BÀI CHÍNH THỨC <<<
     ├── CREDITS.md                  # Nguồn & giấy phép video
     ├── sources.csv                 # Bảng nguồn, giấy phép, loại cảnh từng clip (QCD-25)
-    ├── contact_sheet.jpg           # Lưới tổng hợp 10 clip x 4 frame mẫu
+    ├── contact_sheet.jpg           # Lưới tổng hợp 10 clip x 4 frame mẫu (đã làm mờ biển số)
     ├── cvat_labels.json            # Schema 5 lớp + thuộc tính dán thẳng vào CVAT Raw
-    ├── guideline_v0.md             # (Xuất ra guideline_v0.pdf trước khi nộp)
-    ├── guideline_v1.md             # (Xuất ra guideline_v1.pdf trước khi nộp)
+    ├── guideline_v0.md / .pdf      # Guideline bản đầu (1 trang)
+    ├── guideline_v1.md / .pdf      # Guideline sau duyệt Form
     ├── changelog.md                # Lịch sử đổi v0 -> v1 (mỗi dòng trỏ đúng cr_id)
-    ├── cr_forms.md                 # Bản ghi các Google Form đề xuất cập nhật (CR-nhom-01..03)
+    ├── cr_forms.md                 # Bản ghi các Google Form đề xuất cập nhật (CR-nhom-01..04)
     ├── prelabel_report.md          # Đánh giá pre-label (accept/edit/delete/missed, 3 chỗ sót)
     ├── iaa_report.md               # Báo cáo đồng thuận v0 và v0 -> v1 (đủ 5 chỉ số)
     ├── edge_cases.csv              # >= 5 ca khó + danh sách cr_id đã gửi Form
-    ├── qc2_sheet.csv               # Bảng chấm QA mẫu >= 60 nhãn (QC1, QC2, QCV-21..24)
+    ├── qc2_sheet.csv               # Bảng chấm QA mẫu >= 60 nhãn (QC1, QC2, QCV-21..24, QCD-25..27)
     ├── decision.md                 # Memo quyết định Release / Hold / Rework (đúng 5 dòng)
-    ├── present_outline.md          # Nội dung 5 slide (Xuất ra present.pdf trước khi nộp)
-    └── cvat_export/                # File XML CVAT video 1.1 của từng clip + team-gold.xml
+    ├── present_outline.md          # Nội dung 5 slide
+    ├── present.pdf                 # Bản PDF 5 slide trình bày
+    ├── evidence/                   # Ảnh bằng chứng đã làm mờ biển số (QCD-26)
+    ├── code/                       # Toàn bộ script Python của nhóm (mục 7.9)
+    └── cvat_export/                # File XML CVAT video 1.1 của từng clip + team_gold_clip_01/10.xml
 ```
 
 ---
@@ -84,10 +87,10 @@ Day20/
   - Xuất [submission/guideline_v0.md](submission/guideline_v0.md) -> `guideline_v0.pdf` (1 trang, đủ lý do chọn 5 lớp).
   - Xuất [submission/guideline_v1.md](submission/guideline_v1.md) -> `guideline_v1.pdf`.
   - Hoàn thiện [submission/changelog.md](submission/changelog.md): mọi dòng sửa bắt buộc trỏ tới `cr_id` đã được duyệt.
-- [ ] **2. Dữ liệu nhãn (`cvat_export/`) — thuộc nhóm 25 điểm kết quả nhãn**
+- [ ] **2. Dữ liệu nhãn (`cvat_export/`) — thuộc nhóm 22 điểm chất lượng nhãn**
   - Export định dạng **CVAT for video 1.1** (`.xml`).
-  - Overlap `clip_01`: có file riêng của từng annotator (`v0`: Kiên, Khanh; `v1`: Điệp, Kiên) + `team-gold.xml`.
-  - Clip riêng (`clip_02`..`clip_10`): đủ file XML theo phân công trong [submission/cvat_export/README.md](submission/cvat_export/README.md).
+  - Overlap `clip_01` & `clip_10`: đã có `lab20_clip_01_diep_v1.xml`, `lab20_clip_10_diep_v1.xml`, `nhomX_clip_10_bao.xml`, `team_gold_clip_01.xml`, `team_gold_clip_10.xml` (xem chi tiết tại [submission/cvat_export/README.md](submission/cvat_export/README.md)).
+  - Thư mục `submission/code/`: đã đóng gói toàn bộ script Python theo mục 7.9 của đề bài.
 - [ ] **3. Báo cáo đồng thuận ([submission/iaa_report.md](submission/iaa_report.md)) — 13 điểm**
   - Đủ 5 chỉ số cho cả `v0` và `v1`: F1 (`IoU >= 0.5`), độ lệch polyline (px), Cohen's kappa, ID switch, flicker rate; kèm 3 điểm đồng thuận thấp nhất.
   - Đã điền tab **"Bảng đồng thuận"** trên Google Sheet lớp.

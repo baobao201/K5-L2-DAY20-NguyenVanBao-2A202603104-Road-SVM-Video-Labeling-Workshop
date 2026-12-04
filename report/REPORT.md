@@ -8,7 +8,7 @@
 
 | Thành viên | Vai Round 1 (Kickoff – Task 5) | Clip gán Round 1 | Vai Round 2 (Task 6 – Nộp bài) |
 |---|---|---|---|
-| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_09` (20 frame) | **Reviewer / QA** (`team-gold`, `qc2_sheet.csv`, `decision.md`, `QCD-25..27`) |
+| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_09` (20 frame) | **Reviewer / QA** (`nhomX_clip_10_bao.xml`, `team_gold_clip_01/10.xml`, `qc2_sheet.csv`, `decision.md`, `submission/code/`, `QCD-25..27`) |
 | **Kiên** | Annotator 1 | `clip_01`, `clip_10` (overlap) + `clip_02`, `clip_03`, `clip_04` (100 frame) | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
 | **Khanh** | Annotator 2 | `clip_01`, `clip_10` (overlap) + `clip_05`, `clip_06`, `clip_07` (100 frame) | **Guideline Owner + Data Lead** (`guideline_v1`, `changelog`, IAA v1, `present.pdf`) |
 | **Điệp** | Reviewer / QA | `clip_08` (20 frame) + kiểm chéo | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
@@ -59,12 +59,13 @@
 | Flicker rate | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` |
 
 - **3 điểm đồng thuận thấp nhất:** (1) `crosswalk` (`0.350/0.077` → `1.000/0.875`) do `v0` cắt ngắn vùng bị xe che; (2) `traffic_sign` (`0.232/0.111` → `0.781/0.877`) & `kappa traffic_sign.group = 0.124` ở `clip_10` `v1` do bất đồng biển cấm đỗ `#9/#14` ban đêm; (3) `traffic_light` đêm (`F1 0.216`, `kappa 0.379` → `0.809`, `1.000`) do quầng `bloom` và hộp đếm giây.
+- **Đối chiếu thêm trên `clip_10` với [nhomX_clip_10_bao.xml](../submission/cvat_export/nhomX_clip_10_bao.xml) & `team_gold_clip_10.xml`:** cặp Điệp vs Bảo đạt `F1 = 0.683`, `kappa = 0.508` (`traffic_light.color = 0.164`, `traffic_sign.group = 0.211`), `0 ID switch`, `0 flicker` (`gold_compare.py` vs `team_gold_clip_10.xml`: Điệp `0.683` [`6.8/13`], Bảo `1.000` [`13.0/13`]). *(Lưu ý: 7 XML của Khanh ở `33a3c5a` đã gỡ tạm ở `5e7eb14` để export lại).*
 
 ### 3.4. QA mẫu & Quyết định lô (Task 6 — [qc2_sheet.csv](../submission/qc2_sheet.csv) & [decision.md](../submission/decision.md))
-- **Số mẫu kiểm tra:** `72` nhãn (`8` mẫu/clip trên `clip_02..clip_09` + 8 mẫu trên bản sửa tay `lab20_clip_10_diep_v1.xml`, `reviewer = Diep`) + 3 dòng kiểm dữ liệu `QCD-25..27`.
-- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`12.50%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`; trong đó Khanh đã sửa sạch các lỗi `S33`, `S34`, `S41`, `S44` trong `lab20_clip_05..07_khanh.xml` với `0 QCV-21/22/24`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
-- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `12.50%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay của `clip_02..04, 08..09` + `team-gold.xml`.
-- **Rủi ro còn lại:** Các clip `clip_02..04, 08..09` còn ở trạng thái pre-label chưa rà hết thuộc tính và tracking; chưa có `team-gold.xml`; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
+- **Số mẫu kiểm tra:** `80` nhãn (`72` mẫu `clip_02..10` do Điệp kiểm + `8` mẫu `S73..S80` trên `nhomX_clip_10_bao.xml` do Bảo kiểm) + 3 dòng kiểm dữ liệu `QCD-25..27`.
+- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`11.25%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
+- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `11.25%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay cho `clip_02..09` trên repo sau commit `5e7eb14`.
+- **Rủi ro còn lại:** Các clip `clip_02..09` trên repo còn ở trạng thái pre-label chưa đủ bản sửa tay sau `5e7eb14`; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
 
 ---
 

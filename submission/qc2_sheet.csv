@@ -71,6 +71,14 @@ S69,clip_10,f10,6,drivable,PASS,none,Diep,Dat chuan kiem tra polygon drivable (l
 S70,clip_10,f05,10,crosswalk,PASS,none,Diep,Dat chuan kiem tra polygon crosswalk (lab20_clip_10_diep_v1)
 S71,clip_10,f05,12,traffic_light,PASS,none,Diep,Dat chuan bo sung den xanh bi model sot (lab20_clip_10_diep_v1)
 S72,clip_10,f05,14,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh (lab20_clip_10_diep_v1)
+S73,clip_10,f02,0,drivable,PASS,none,Bao,Dat chuan polygon drivable xuyen suốt 20 frame (nhomX_clip_10_bao)
+S74,clip_10,f05,1,crosswalk,PASS,none,Bao,Dat chuan polygon crosswalk (nhomX_clip_10_bao)
+S75,clip_10,f03,3,traffic_light,PASS,none,Bao,Dat chuan box va mau red (nhomX_clip_10_bao)
+S76,clip_10,f04,4,traffic_light,PASS,none,Bao,Dat chuan box va mau red (nhomX_clip_10_bao)
+S77,clip_10,f06,5,traffic_light,PASS,none,Bao,Dat chuan box va mau green (nhomX_clip_10_bao)
+S78,clip_10,f01,6,traffic_sign,PASS,none,Bao,Dat chuan nhom prohibition (nhomX_clip_10_bao)
+S79,clip_10,f10,8,traffic_sign,PASS,none,Bao,Dat chuan nhom prohibition (nhomX_clip_10_bao)
+S80,clip_10,f12,9,traffic_light,PASS,none,Bao,Dat chuan den xanh chinh xuyen suot 20 frame (nhomX_clip_10_bao)
 D01,ALL,f00-f19,dataset,sources.csv,QCD-25,nang,Diep,"clip_01..09 dung Standard YouTube License (de cam); clip_10 chua dien nguon/giay phep -> Hold/bo sung nguon"
 D02,ALL,f00-f19,dataset,contact_sheet_slides,QCD-26,none,Diep,"PASS - Da lam mo toan bo bien so xe ro tren contact_sheet.jpg va anh Slide 4 (clip_01, clip_02, clip_03, clip_08, clip_10)"
 D03,ALL,f00-f19,dataset,frames_200,QCD-27,none,Diep,"PASS - Du 10 clip x 20 frame = 200 anh, rong 1280px, 0 frame trung"
