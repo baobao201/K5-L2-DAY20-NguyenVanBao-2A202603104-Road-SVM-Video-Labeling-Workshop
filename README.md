@@ -39,8 +39,11 @@ python -m venv .venv
 # 0. Tự kiểm tra toàn bộ bộ script trên dữ liệu tổng hợp
 .\.venv\Scripts\python.exe .\scripts\selftest.py
 
-# 1. Tách clip & frame từ video nguồn (đã chạy sẵn ra 10 clip / 200 frame)
-.\.venv\Scripts\python.exe .\scripts\extract_frames.py --input .\data\SbNITwKd7l0.mp4
+# 1. Tách clip, frame, contact_sheet.jpg & sources.csv từ các video nguồn
+.\.venv\Scripts\python.exe .\scripts\extract_frames.py --inputs .\data\SbNITwKd7l0.mp4 .\data\bandem.mp4
+
+# 1b. Kiểm tra QCD-25 (nguồn/license) & QCD-27 (đủ 20 frame, rộng 1280px, không trùng)
+.\.venv\Scripts\python.exe .\scripts\check_data.py
 
 # 2. Task 2: Đo pre-label acceptance (accept / edit / delete / missed + ID switch)
 .\.venv\Scripts\python.exe .\scripts\prelabel_acceptance.py --pre pre.xml --post post.xml

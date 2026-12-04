@@ -16,15 +16,17 @@ Day20/
 ├── SUBMISSION.md                   # File hướng dẫn cấu trúc bài nộp (file này)
 ├── scripts/
 │   ├── cvat_xml.py                 # Parser XML CVAT 1.1 + hàm IoU / polyline / Hungarian / kappa
-│   ├── extract_frames.py           # Cắt 10 clip + 200 frame JPG + manifest.csv
+│   ├── extract_frames.py           # Cắt 10 clip + 200 frame JPG + contact_sheet.jpg + sources.csv + manifest.csv
+│   ├── check_data.py               # Kiểm tra quy cách dữ liệu (QCD-27) & nguồn/license (QCD-25)
 │   ├── iaa_video.py                # Đo IAA (F1, polyline px, kappa, ID switch, flicker)
 │   ├── prelabel_acceptance.py      # Đếm accept / edit / delete / missed + ID switch pre-label
 │   ├── check_tracks.py             # Quét tự động QCV-21..24
 │   ├── gold_compare.py             # So team-gold + kiểm ngưỡng Release / Hold / Rework
 │   └── selftest.py                 # Tự kiểm tra toàn bộ pipeline script
 ├── data/
-│   ├── SbNITwKd7l0.mp4             # Video gốc đã tải (được .gitignore bỏ qua, KHÔNG nộp)
+│   ├── SbNITwKd7l0.mp4, bandem.mp4 # Video gốc (được .gitignore bỏ qua, KHÔNG nộp)
 │   ├── manifest.csv                # Bảng phân bổ clip_01..clip_10, timestamp, vai Round 1
+│   ├── contact_sheets/             # Contact sheet 5x4 riêng cho từng clip
 │   ├── frames/clip_01..clip_10/    # 200 ảnh frame_0001.jpg..frame_0020.jpg (20 frame/clip)
 │   └── clips/clip_01..clip_10.mp4  # 10 clip MP4 (5 fps, 1280px) sẵn sàng nạp lên CVAT
 ├── report/
@@ -32,6 +34,8 @@ Day20/
 │   └── REPORT.md                   # Báo cáo tổng hợp quá trình & số liệu toàn buổi của nhóm
 └── submission/                     # >>> THƯ MỤC ĐÓNG GÓI NỘP BÀI CHÍNH THỨC <<<
     ├── CREDITS.md                  # Nguồn & giấy phép video
+    ├── sources.csv                 # Bảng nguồn, giấy phép, loại cảnh từng clip (QCD-25)
+    ├── contact_sheet.jpg           # Lưới tổng hợp 10 clip x 4 frame mẫu
     ├── cvat_labels.json            # Schema 5 lớp + thuộc tính dán thẳng vào CVAT Raw
     ├── guideline_v0.md             # (Xuất ra guideline_v0.pdf trước khi nộp)
     ├── guideline_v1.md             # (Xuất ra guideline_v1.pdf trước khi nộp)
@@ -57,8 +61,11 @@ Day20/
 # Tự kiểm tra toàn bộ bộ script trên dữ liệu tổng hợp
 .\.venv\Scripts\python.exe .\scripts\selftest.py
 
-# Tách frame/clip từ video nguồn
-.\.venv\Scripts\python.exe .\scripts\extract_frames.py --input .\data\SbNITwKd7l0.mp4
+# Tách frame/clip từ nhiều video nguồn + sinh contact_sheet.jpg + sources.csv
+.\.venv\Scripts\python.exe .\scripts\extract_frames.py --inputs .\data\SbNITwKd7l0.mp4 .\data\bandem.mp4
+
+# Kiểm tra quy cách dữ liệu (QCD-27) và nguồn/giấy phép (QCD-25)
+.\.venv\Scripts\python.exe .\scripts\check_data.py
 
 # Đo Pre-label acceptance / IAA / QC video / So team-gold
 .\.venv\Scripts\python.exe .\scripts\prelabel_acceptance.py --pre pre.xml --post post.xml

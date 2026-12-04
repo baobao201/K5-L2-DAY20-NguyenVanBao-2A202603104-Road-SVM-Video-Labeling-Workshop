@@ -8,19 +8,21 @@
 
 | Thành viên | Vai Round 1 (Kickoff – Task 5) | Clip gán Round 1 | Vai Round 2 (Task 6 – Nộp bài) |
 |---|---|---|---|
-| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_10` (20 frame) | **Reviewer / QA** (`team-gold`, `qc2_sheet.csv`, `decision.md`) |
-| **Kiên** | Annotator 1 | `clip_01` (overlap) + `clip_02`, `clip_03`, `clip_04` (80 frame) | **Annotator** (sửa độc lập `clip_01` theo v1) |
-| **Khanh** | Annotator 2 | `clip_01` (overlap) + `clip_05`, `clip_06`, `clip_07` (80 frame) | **Guideline Owner + Data Lead** (`guideline_v1`, `changelog`, IAA v1, `present.pdf`) |
-| **Điệp** | Reviewer / QA | `clip_08`, `clip_09` (40 frame) + kiểm chéo | **Annotator** (sửa độc lập `clip_01` theo v1) |
+| **Bảo** *(Trưởng nhóm)* | Guideline Owner + Data Lead | `clip_09` (20 frame) | **Reviewer / QA** (`team-gold`, `qc2_sheet.csv`, `decision.md`, `QCD-25..27`) |
+| **Kiên** | Annotator 1 | `clip_01`, `clip_10` (overlap) + `clip_02`, `clip_03`, `clip_04` (100 frame) | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
+| **Khanh** | Annotator 2 | `clip_01`, `clip_10` (overlap) + `clip_05`, `clip_06`, `clip_07` (100 frame) | **Guideline Owner + Data Lead** (`guideline_v1`, `changelog`, IAA v1, `present.pdf`) |
+| **Điệp** | Reviewer / QA | `clip_08` (20 frame) + kiểm chéo | **Annotator** (sửa độc lập `clip_01`, `clip_10` theo v1) |
 
 ---
 
 ## 2. Dữ liệu thu thập & Tiền xử lý
 
-- **Video nguồn:** *POV Driving in Cau Giay District, Hanoi | 4K UHD | Vietnam Road Trip* (YouTube ID: `SbNITwKd7l0`, kênh `Raw Hanoi Sounds`, đăng 2026-07-11, thời lượng gốc `578.47 s` theo `ffprobe`).
+- **Video nguồn:**
+  - *Ban ngày (`clip_01`..`clip_09`):* `SbNITwKd7l0.mp4` (*POV Driving in Cau Giay District, Hanoi*, kênh `Raw Hanoi Sounds`, `578.47 s`).
+  - *Ban đêm (`clip_10`):* `bandem.mp4` (`1918×1078` -> resize rộng `1280 px`, `11.97 s`).
 - **Quy trình tách frame bằng Python ([extract_frames.py](../scripts/extract_frames.py)):**
-  - Trích xuất **10 clip** (`clip_01` .. `clip_10`) phân bố đều trong video, mỗi clip dài `4.0 s` ở tốc độ `5 fps` -> **20 frame/clip**, tổng cộng **200 frame** (`1280×720 px`).
-  - Lưu ảnh gốc dạng JPEG (`data/frames/clip_XX/frame_0001.jpg`..`frame_0020.jpg`), đóng gói MP4 H.264 không tiếng (`data/clips/clip_XX.mp4`) để nạp CVAT video mode (`frame step 1`), và ghi bảng phân bổ tại [data/manifest.csv](../data/manifest.csv).
+  - Trích xuất **10 clip** (`clip_01`..`clip_10`, gồm **2 overlap clip** `clip_01` ngày + `clip_10` đêm và **8 clip riêng**), mỗi clip dài `4.0 s` ở tốc độ `5 fps` -> **20 frame/clip**, tổng cộng **200 frame** (`1280 px` ngang).
+  - Lưu ảnh JPG (`data/frames/clip_XX/frame_0001.jpg`..`frame_0020.jpg`), MP4 H.264 không tiếng (`data/clips/clip_XX.mp4`), lưới ảnh xem nhanh ([contact_sheet.jpg](../submission/contact_sheet.jpg)), bảng nguồn ([sources.csv](../submission/sources.csv)) và bảng phân bổ ([data/manifest.csv](../data/manifest.csv)).
 
 ---
 
