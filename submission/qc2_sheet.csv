@@ -1,2 +1,76 @@
 sample_id,clip_id,frame,track_id,class_name,qc_code,severity,reviewer,note
-S01,clip_02,f01,1,lane,PASS,none,Bao,[FILL: ghi chu hoac PASS]
+S01,clip_02,f10,0,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S02,clip_02,f10,2,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S03,clip_02,f10,4,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S04,clip_02,f10,6,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S05,clip_02,f10,8,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S06,clip_02,f10,10,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S07,clip_02,f04,12,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S08,clip_02,f07,14,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S09,clip_03,f01,0,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S10,clip_03,f01,3,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S11,clip_03,f01,6,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S12,clip_03,f04,9,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S13,clip_03,f13,12,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S14,clip_03,f10,15,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S15,clip_03,f16,18,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S16,clip_03,f18,21,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S17,clip_04,f06,0,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S18,clip_04,f01,2,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S19,clip_04,f10,4,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S20,clip_04,f04,6,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S21,clip_04,f07,8,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S22,clip_04,f10,10,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S23,clip_04,f12,12,lane,QCV-23,nhe,Diep,hinh hoc giat 15.7 px (> 10.0 px) tu f11
+S24,clip_04,f13,14,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S25,clip_05,f10,0,drivable,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S26,clip_05,f01,1,crosswalk,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S27,clip_05,f04,2,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S28,clip_05,f06,3,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S29,clip_05,f11,4,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S30,clip_05,f10,5,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S31,clip_05,f12,6,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S32,clip_05,f10,7,crosswalk,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S33,clip_06,f12,8,lane,QCV-21,chinh,Diep,nghi ID switch tu track #5 (f11) -> #8 (f12)
+S34,clip_06,f19,14,lane,QCV-21,chinh,Diep,nghi ID switch tu track #12 (f18) -> #14 (f19)
+S35,clip_06,f10,0,drivable,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S36,clip_06,f09,2,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S37,clip_06,f04,4,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S38,clip_06,f13,6,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S39,clip_06,f13,8,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S40,clip_06,f19,10,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S41,clip_07,f15,15,lane,QCV-21,chinh,Diep,nghi ID switch tu track #12 (f14) -> #15 (f15)
+S42,clip_07,f01,0,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S43,clip_07,f01,2,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S44,clip_07,f10,4,drivable,QCV-23,nhe,Diep,hinh hoc giat 21.3 px (> 10.0 px) tu f9
+S45,clip_07,f04,6,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S46,clip_07,f09,8,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S47,clip_07,f10,10,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S48,clip_07,f13,12,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S49,clip_08,f03,15,traffic_light,QCV-22,chinh,Diep,flicker 'color': green -> unknown -> green
+S50,clip_08,f08,57,traffic_sign,QCV-21,chinh,Diep,nghi ID switch tu track #50 (f7) -> #57 (f8)
+S51,clip_08,f09,61,traffic_light,QCV-22,chinh,Diep,flicker 'color': unknown -> green -> unknown
+S52,clip_08,f17,4,traffic_light,QCV-22,chinh,Diep,flicker 'color': red -> unknown -> red
+S53,clip_08,f17,15,traffic_light,QCV-22,chinh,Diep,flicker 'color': green -> unknown -> green
+S54,clip_08,f00,0,traffic_light,QCV-24,chinh,Diep,track chi xuat hien 1 frame f00 thieu vong doi den (khop bao cao Task 2)
+S55,clip_08,f06,40,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S56,clip_08,f12,80,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S57,clip_09,f01,0,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S58,clip_09,f10,1,drivable,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S59,clip_09,f10,2,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S60,clip_09,f10,3,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S61,clip_09,f10,4,lane,QCV-23,nhe,Diep,hinh hoc giat 14.3 px (> 10.0 px) tu f9
+S62,clip_09,f01,5,lane,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S63,clip_09,f03,6,lane,QCV-23,nhe,Diep,hinh hoc giat 20.6 px (> 10.0 px) tu f2
+S64,clip_09,f04,7,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh
+S65,clip_10,f01,0,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh (lab20_clip_10_diep_v1)
+S66,clip_10,f01,1,traffic_light,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh (lab20_clip_10_diep_v1)
+S67,clip_10,f05,4,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh prohibition (lab20_clip_10_diep_v1)
+S68,clip_10,f04,5,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh (lab20_clip_10_diep_v1)
+S69,clip_10,f10,6,drivable,PASS,none,Diep,Dat chuan kiem tra polygon drivable (lab20_clip_10_diep_v1)
+S70,clip_10,f05,10,crosswalk,PASS,none,Diep,Dat chuan kiem tra polygon crosswalk (lab20_clip_10_diep_v1)
+S71,clip_10,f05,12,traffic_light,PASS,none,Diep,Dat chuan bo sung den xanh bi model sot (lab20_clip_10_diep_v1)
+S72,clip_10,f05,14,traffic_sign,PASS,none,Diep,Dat chuan kiem tra track & thuoc tinh (lab20_clip_10_diep_v1)
+D01,ALL,f00-f19,dataset,sources.csv,QCD-25,nang,Diep,"clip_01..09 dung Standard YouTube License (de cam); clip_10 chua dien nguon/giay phep -> Hold/bo sung nguon"
+D02,ALL,f00-f19,dataset,contact_sheet_slides,QCD-26,none,Diep,"PASS - Da lam mo toan bo bien so xe ro tren contact_sheet.jpg va anh Slide 4 (clip_01, clip_02, clip_03, clip_08, clip_10)"
+D03,ALL,f00-f19,dataset,frames_200,QCD-27,none,Diep,"PASS - Du 10 clip x 20 frame = 200 anh, rong 1280px, 0 frame trung"

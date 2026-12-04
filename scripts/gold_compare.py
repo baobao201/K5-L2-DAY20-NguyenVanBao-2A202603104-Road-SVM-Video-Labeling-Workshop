@@ -11,12 +11,12 @@ from iaa_video import compute_iaa
 
 
 def f1_to_rubric_score(f1: float) -> float:
-    """Linear score from Lab Day 20 rubric: F1 0.50 -> 0, 0.85 -> 15."""
+    """Linear score from Lab Day 20 rubric: F1 0.50 -> 0, 0.85 -> 13."""
     if f1 <= 0.50:
         return 0.0
     if f1 >= 0.85:
-        return 15.0
-    return 15.0 * (f1 - 0.50) / (0.85 - 0.50)
+        return 13.0
+    return 13.0 * (f1 - 0.50) / (0.85 - 0.50)
 
 
 def _normalize_severity(val: str) -> str:
@@ -31,7 +31,11 @@ def _normalize_severity(val: str) -> str:
 
 
 def evaluate_qc_csv(qc_csv: Path) -> tuple[int, int, int, int]:
-    """Return (total_checked, severe_count, major_count, minor_count) from qc2_sheet.csv."""
+    """Return (total_label_checked, severe_count, major_count, minor_count) from qc2_sheet.csv.
+
+    Dataset-level QCD rows (qc_code starting with 'QCD-') contribute to severe/major/minor
+    counts when failed, without inflating the >= 60 label sample count.
+    """
     total = 0
     severe = 0
     major = 0
@@ -42,7 +46,9 @@ def evaluate_qc_csv(qc_csv: Path) -> tuple[int, int, int, int]:
             note = (row.get("note") or "").strip()
             if "[FILL" in note:
                 continue
-            total += 1
+            qc_code = (row.get("qc_code") or "").strip().upper()
+            if not qc_code.startswith("QCD-"):
+                total += 1
             sev = _normalize_severity(row.get("severity") or "")
             if sev == "nang":
                 severe += 1
@@ -94,7 +100,7 @@ def main() -> None:
     parser.add_argument("--out-decision", type=Path, default=None, help="Optional output path for 5-line memo.")
     args = parser.parse_args()
 
-    print("| File so sanh vs team-gold | F1 | Diem F1 (/15) | Polyline (px) | Kappa | ID switch |")
+    print("| File so sanh vs team-gold | F1 | Diem F1 (/13) | Polyline (px) | Kappa | ID switch |")
     print("|---|---|---|---|---|---|")
     mean_f1s: list[float] = []
     mean_kappas: list[float] = []

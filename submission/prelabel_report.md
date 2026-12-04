@@ -75,6 +75,19 @@ CVAT xuất 10 XML ở định dạng **CVAT for video 1.1**, mỗi file gồm 2
 | [clip_10](cvat_export/prelabel_clip_10.xml) | 0 | 1 | 5 | 24 | 41 | 71 |
 | **Tổng** | **55** | **10** | **24** | **87** | **158** | **334** |
 
-So với 353 track do model tạo, bản CVAT có ít hơn 19 track, đều ở `clip_01` (33 → 14). Kiểm tra định dạng xác nhận đủ 200 frame, đúng năm lớp, hình học khớp với lớp và các giá trị thuộc tính nằm trong schema Road v2.0.
+So với 353 track do model tạo, bản CVAT có ít hơn 19 track, đều ở `clip_01` (33 → 14 thẻ `<track>` trong XML; trong đó 2 track `#8` và `#10` toàn bộ keyframe đều `outside="1"`, nên số track hoạt động thực tế của `clip_01` là **12 track** và tổng 10 clip là **332 track active**). Kiểm tra định dạng xác nhận đủ 200 frame, đúng năm lớp, hình học khớp với lớp và các giá trị thuộc tính nằm trong schema Road v2.0.
 
 Quét [check_tracks.py](../scripts/check_tracks.py) trên các file xuất ghi nhận 4 cờ QCV-21, 4 cờ QCV-22, 333 cờ QCV-23 và 0 cờ QCV-24. `clip_01` và `clip_08` có nhiều cờ hình học QCV-23 nhất, lần lượt là 85 và 83. Các cờ là vị trí cần đối chiếu với video khi rà nhãn.
+
+## 6. Đối chiếu sửa tay thực tế trên 2 overlap clip (`clip_01` & `clip_10`)
+
+Chạy [prelabel_acceptance.py](../scripts/prelabel_acceptance.py) giữa XML pre-label trên CVAT và hai bản sửa tay độc lập của Điệp ([lab20_clip_01_diep_v1.xml](cvat_export/lab20_clip_01_diep_v1.xml) và [lab20_clip_10_diep_v1.xml](cvat_export/lab20_clip_10_diep_v1.xml)) cho kết quả thực tế như sau:
+
+| Overlap clip | Phạm vi đo | Accept | Edit | Delete | Missed (model bỏ sót) | ID switch trước sửa |
+|---|---|---:|---:|---:|---:|---:|
+| `clip_01` (ban ngày) | 10 track đầu (`prelabel_clip_01.xml`) | `0` (`0.0%`) | `7` (`70.0%`) | `3` (`30.0%`) | `0` | `0` |
+| `clip_01` (ban ngày) | Toàn bộ 12 track active (`→ 7` track sạch) | `0` (`0.0%`) | `7` (`58.3%`) | `5` (`41.7%`) | `0` | `0` |
+| `clip_10` (ban đêm) | 10 track đầu (`prelabel_clip_10.xml`) | `1` (`10.0%`) | `6` (`60.0%`) | `3` (`30.0%`) | `3` (`#11 crosswalk`, `#12/#13 traffic_light`) | `1` |
+| `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 17` track sạch) | `3` (`4.2%`) | `36` (`50.7%`) | `32` (`45.1%`) | `3` (`#11 crosswalk`, `#12/#13 traffic_light`) | **`25`** |
+
+Kết quả thực chứng trên cảnh ban đêm `clip_10` khẳng định pre-label học trên dữ liệu nước ngoài bị phân mảnh nghiêm trọng (từ 71 track gãy thành 25 `ID switch`, phải xóa 45.1% và sửa 50.7%, bỏ sót 2 cụm đèn xanh lóa suốt 20 frame và 1 vùng `crosswalk`), chứng minh nhóm không accept mù pre-label.

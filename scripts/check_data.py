@@ -7,7 +7,28 @@ import csv
 import hashlib
 from pathlib import Path
 
-import cv2
+try:
+    import cv2  # type: ignore
+except ImportError:
+    cv2 = None
+
+try:
+    from PIL import Image  # type: ignore
+except ImportError:
+    Image = None
+
+
+def _image_width(path: Path) -> int | None:
+    if cv2 is not None:
+        img = cv2.imread(str(path))
+        return int(img.shape[1]) if img is not None else None
+    if Image is not None:
+        try:
+            with Image.open(path) as im:
+                return int(im.size[0])
+        except Exception:
+            return None
+    return None
 
 
 def sha256_file(path: Path) -> str:
@@ -35,11 +56,10 @@ def check_frames(
             )
         seen_hashes: dict[str, str] = {}
         for jpg in jpgs:
-            img = cv2.imread(str(jpg))
-            if img is None:
+            w = _image_width(jpg)
+            if w is None:
                 issues.append(f"QCD-27 [{cdir.name}/{jpg.name}]: khong doc duoc anh")
                 continue
-            h, w = img.shape[:2]
             if w != expected_width:
                 issues.append(
                     f"QCD-27 [{cdir.name}/{jpg.name}]: rong {w}px (yeu cau {expected_width}px)"
@@ -82,12 +102,13 @@ def check_sources(sources_csv: Path, expected_clips: int) -> list[str]:
 
 
 def main() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Check QCD-25 and QCD-27 data requirements.")
     parser.add_argument(
-        "--frames-dir", type=Path, default=Path(r"E:\VinUni\Labs\Day20\data\frames")
+        "--frames-dir", type=Path, default=repo_root / "data" / "frames"
     )
     parser.add_argument(
-        "--sources-csv", type=Path, default=Path(r"E:\VinUni\Labs\Day20\submission\sources.csv")
+        "--sources-csv", type=Path, default=repo_root / "submission" / "sources.csv"
     )
     parser.add_argument("--expected-clips", type=int, default=10)
     parser.add_argument("--expected-frames", type=int, default=20)

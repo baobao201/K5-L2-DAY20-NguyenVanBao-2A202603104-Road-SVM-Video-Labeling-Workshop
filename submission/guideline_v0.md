@@ -29,9 +29,11 @@
 
 ---
 
-## 3. Danh sách ca chưa rõ để theo dõi ở Pilot & Triage
+## 3. Vùng không gán & Danh sách ca chưa rõ (Pilot & Triage)
 
-1. **Vạch kẻ mờ / đứt đoạn do mặt đường cũ:** Khi nào vẫn nối `lane` bằng đường dự đoán, khi nào bỏ qua?
-2. **Xe máy đi thành hàng che gần hết `crosswalk` hoặc `lane`:** Ngưỡng phần trăm bị che để chuyển sang `occluded = true` hay ngắt track?
-3. **Cụm nhiều biển báo gắn chung một cột hoặc biển phụ chữ nhỏ:** Gán từng `traffic_sign` riêng hay gộp khung?
-4. **Đèn tín hiệu bị ngược sáng / lóa mờ ở xa:** Chọn `unknown` từ khoảng cách/kích thước bao nhiêu pixel?
+- **Vùng không gán (bắt buộc loại trừ):** Dòng chữ thời gian/tốc độ/tọa độ GPS in trên hình dashcam, phần nắp capo/gạt mưa/viền kính của xe gắn camera, vết bẩn/phản chiếu trên kính lái, và logo watermark nhỏ ở góc dưới bên phải của `clip_10`. Không gán xe máy, ô tô, xe buýt, người đi bộ (chỉ bật `occluded` trên phần tử đường bị che).
+- **4 ca chưa rõ cần theo dõi ở Pilot & Triage:**
+  1. **Vạch kẻ mờ / đứt đoạn:** Khi nào vẫn nối `lane` theo quỹ đạo dự đoán, khi nào bỏ qua?
+  2. **Xe máy đi thành hàng che gần hết `crosswalk` / `lane`:** Ngưỡng % bị che để bật `occluded = true` hay ngắt track?
+  3. **Cụm nhiều biển gắn chung cột hoặc biển quay lưng (`back-facing`):** Tách hay gộp box? Có gán biển quay lưng không?
+  4. **Đèn tín hiệu xa / ngược sáng / quầng sáng ban đêm (`bloom`):** Ngưỡng kích thước tối thiểu (px) và phạm vi ôm hộp đếm giây?
