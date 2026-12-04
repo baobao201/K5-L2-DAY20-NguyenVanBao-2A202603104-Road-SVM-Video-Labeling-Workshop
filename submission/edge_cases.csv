@@ -1,0 +1,6 @@
+ec_id,clip_id,frame_range,class_name,description,annotator_1_choice,annotator_2_choice,triage_type,cr_id,status
+EC-01,clip_01,f01-f05,lane,[FILL: mo ta ca kho],[FILL: lua chon Kien],[FILL: lua chon Khanh],B,CR-nhom-01,Pending
+EC-02,clip_01,f06-f10,traffic_sign,[FILL: mo ta ca kho],[FILL: lua chon Kien],[FILL: lua chon Khanh],B,CR-nhom-02,Pending
+EC-03,clip_01,f11-f15,traffic_light,[FILL: mo ta ca kho],[FILL: lua chon Kien],[FILL: lua chon Khanh],B,CR-nhom-03,Pending
+EC-04,[FILL: clip_XX],[FILL: fXX-fYY],[FILL: class],[FILL: mo ta ca kho],[FILL: lua chon 1],[FILL: lua chon 2],[FILL: A/B/C],,N/A
+EC-05,[FILL: clip_XX],[FILL: fXX-fYY],[FILL: class],[FILL: mo ta ca kho],[FILL: lua chon 1],[FILL: lua chon 2],[FILL: A/B/C],,N/A
