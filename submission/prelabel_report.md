@@ -89,9 +89,16 @@ Chạy [prelabel_acceptance.py](../scripts/prelabel_acceptance.py) giữa XML pr
 | `clip_01` (ban ngày) | Toàn bộ 12 track active (`→ 7` track sạch) | `0` (`0.0%`) | `7` (`58.3%`) | `5` (`41.7%`) | `0` | `0` |
 | `clip_10` (ban đêm) | 10 track đầu (`prelabel_clip_10.xml`) | `1` (`10.0%`) | `6` (`60.0%`) | `3` (`30.0%`) | `3` (`#11 crosswalk`, `#12/#13 traffic_light`) | `1` |
 | `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 17` track sạch — Điệp) | `3` (`4.2%`) | `36` (`50.7%`) | `32` (`45.1%`) | `3` (`#11 crosswalk`, `#12/#13 traffic_light`) | **`25`** |
-| `clip_01` (ban ngày) | Toàn bộ 12 track active (`→ 6` track sạch — Khanh) | `0` (`0.0%`) | `6` (`50.0%`) | `6` (`50.0%`) | `0` | `0` |
-| `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 13` track sạch — Khanh) | `0` (`0.0%`) | `32` (`45.1%`) | `39` (`54.9%`) | `2` (`#2 crosswalk`, `#4 traffic_light`) | **`21`** |
 | `clip_10` (ban đêm) | Toàn bộ 71 track (`→ 16` track sạch — Bảo) | `0` (`0.0%`) | `38` (`53.5%`) | `33` (`46.5%`) | `4` (`#2 crosswalk`, `#3/#13/#14 traffic_light`) | **`26`** |
-| `clip_05..07` (3 clip riêng) | Gộp `9+15+19 = 43` track (`→ 16` track sạch — Khanh) | `0` (`0.0%`) | `24` (`55.8%`) | `19` (`44.2%`) | `2` (`clip_05 #1 crosswalk`, `clip_06 #2 lane`) | **`10`** (`1` / `5` / `4`) |
 
-Kết quả thực chứng trên cảnh ban đêm `clip_10` (cả Điệp, Khanh và Bảo đều phải sửa `45.1%–53.5%`, xóa `45.1%–54.9%` và xử lý `21–26` ID switch) cùng 3 clip riêng `clip_05..07` (43 track phải sửa `55.8%`, xóa `44.2%`, `0%` accept nguyên vẹn) khẳng định pre-label học trên dữ liệu nước ngoài bị phân mảnh nghiêm trọng, chứng minh nhóm không accept mù pre-label. *(Ghi chú: file XML của Khanh ở `33a3c5a` đã gỡ tạm ở `5e7eb14` để export lại).*
+### Đối chiếu lại toàn bộ track với bộ mới của Khanh
+
+| Clip | Accept | Edit | Delete | Missed | ID switch trước sửa |
+|---|---:|---:|---:|---:|---:|
+| clip_01 | 0 | 7 | 5 | 0 | 0 |
+| clip_05 | 0 | 4 | 5 | 0 | 1 |
+| clip_06 | 0 | 12 | 3 | 0 | 6 |
+| clip_07 | 0 | 12 | 7 | 0 | 6 |
+| clip_10 | 0 | 20 | 51 | 2 | 13 |
+
+Các số liệu là kết quả khớp tự động với bản gán lại (AI hỗ trợ). Track 5–9 trong pilot `clip_08` có 0 giữ, 4 sửa và 1 xóa. Ba vị trí bỏ sót và lần đổi ID được ghi cho toàn clip ở mục 2–3. Trên cảnh đêm `clip_10`, cả Điệp, Bảo và bộ gán lại của Khanh đều phải sửa hoặc xóa gần như toàn bộ 71 track pre-label (với `13–26` ID switch), chứng minh nhóm không accept mù pre-label.

@@ -48,29 +48,24 @@
 - **Bản xuất CVAT.** 10 XML theo định dạng CVAT for video 1.1, gồm 200 frame và 334 track. `clip_01` có 14 track so với 33 track trong đầu ra của model. [Thư mục xuất CVAT](../submission/cvat_export)
 - **Đề xuất cho Round 1.** Dùng Mask2Former để lấy hình học ban đầu cho năm lớp. Rà lại toàn bộ track, ưu tiên mép vùng xe chạy, vạch sang đường và vòng đời track đèn, biển.
 
-### 3.3. Đồng thuận giữa các Annotator — IAA `v0 -> v1` (Task 4 & Task 6 — [iaa_report.md](../submission/iaa_report.md))
+### 3.3. Đối chiếu sau khi gán lại
 
-| Chỉ số (Khanh vs Điệp trên 2 overlap clip) | `clip_01` `v0` | `clip_01` `v1` | `clip_10` `v0` | `clip_10` `v1` | Gộp 2 clip (`v0 -> v1`) |
-|---|---|---|---|---|---|
-| F1 (`IoU >= 0.5`) | `0.455` | **`0.903`** (`+0.448`) | `0.249` | **`0.859`** (`+0.610`) | Micro **`0.309 → 0.870`** (`+0.561`) |
-| Độ lệch polyline (px) | `N/A` (`lane F1=0`) | `N/A` *(bỏ `< 20%`)* | `N/A` *(không có `lane`)* | `N/A` *(không có `lane`)* | Macro `0.352 → 0.881` |
-| Cohen's kappa theo thuộc tính | `1.000` (`n=8`) | `1.000` (`n=25`) | `0.647` (`đèn 0.379`) | **`0.805`** (`đèn 1.000`) | **`0.715 → 0.834`** (`biển 0.124` đêm) |
-| ID switch (cặp đối chiếu) | `0` | `0` | `1` *(25 nội bộ pre-label)* | **`0`** | **`1 → 0`** |
-| Flicker rate | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` (`0.000`/bước) | `0` |
+Bảy XML mang tên Khanh được gán lại với trợ giúp AI từ frame gốc sau khi bộ cũ bị rút. Tên tệp chỉ phần việc được giao. Hai bản v0 là bản dựng lại hồi cứu từ cùng lượt rà ảnh, chưa có cặp người gán độc lập của Round 1. Bản v1 áp dụng ngưỡng chiều cao 12 px khi mở track đèn và biển.
 
-- **3 điểm đồng thuận thấp nhất:** (1) `crosswalk` (`0.350/0.077` → `1.000/0.875`) do `v0` cắt ngắn vùng bị xe che; (2) `traffic_sign` (`0.232/0.111` → `0.781/0.877`) & `kappa traffic_sign.group = 0.124` ở `clip_10` `v1` do bất đồng biển cấm đỗ `#9/#14` ban đêm; (3) `traffic_light` đêm (`F1 0.216`, `kappa 0.379` → `0.809`, `1.000`) do quầng `bloom` và hộp đếm giây.
-- **Đối chiếu thêm trên `clip_10` với [nhomX_clip_10_bao.xml](../submission/cvat_export/nhomX_clip_10_bao.xml) & `team_gold_clip_10.xml`:** cặp Điệp vs Bảo đạt `F1 = 0.683`, `kappa = 0.508` (`traffic_light.color = 0.164`, `traffic_sign.group = 0.211`), `0 ID switch`, `0 flicker` (`gold_compare.py` vs `team_gold_clip_10.xml`: Điệp `0.683` [`6.8/13`], Bảo `1.000` [`13.0/13`]). *(Lưu ý: 7 XML của Khanh ở `33a3c5a` đã gỡ tạm ở `5e7eb14` để export lại).*
+Trên 40 frame, so bản Khanh có trợ giúp AI với XML v1 của Điệp: F1 clip_01 = 0.577, clip_10 = 0.484, micro-F1 = 0.512 (136 cặp khớp). Chưa có IAA v0 độc lập để tính mức tăng. [Chi tiết từng lớp](../submission/iaa_report.md).
+
+- **Đối chiếu thêm trên `clip_10` với [nhomX_clip_10_bao.xml](../submission/cvat_export/nhomX_clip_10_bao.xml) & `team_gold_clip_10.xml`:** cặp Điệp vs Bảo đạt `F1 = 0.683`, `kappa = 0.508` (`traffic_light.color = 0.164`, `traffic_sign.group = 0.211`), `0 ID switch`, `0 flicker` (`gold_compare.py` vs `team_gold_clip_10.xml`: Điệp `0.683` [`6.8/13`], Bảo `1.000` [`13.0/13`]).
 
 ### 3.4. QA mẫu & Quyết định lô (Task 6 — [qc2_sheet.csv](../submission/qc2_sheet.csv) & [decision.md](../submission/decision.md))
 - **Số mẫu kiểm tra:** `80` nhãn (`72` mẫu `clip_02..10` do Điệp kiểm + `8` mẫu `S73..S80` trên `nhomX_clip_10_bao.xml` do Bảo kiểm) + 3 dòng kiểm dữ liệu `QCD-25..27`.
-- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`11.25%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
-- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `11.25%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay cho `clip_02..09` trên repo sau commit `5e7eb14`.
-- **Rủi ro còn lại:** Các clip `clip_02..09` trên repo còn ở trạng thái pre-label chưa đủ bản sửa tay sau `5e7eb14`; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
+- **Tổng hợp lỗi:** Lỗi nặng nhãn: `0` · Lỗi chính: `9` (`11.25%`, gồm `4 QCV-21`, `4 QCV-22`, `1 QCV-24` ở `clip_06..08`; các mẫu `clip_06..08` thuộc lượt kiểm trước khi thay XML của Khanh) · Lỗi nhẹ: `4` (`QCV-23`) · Dữ liệu QCD: `1 lỗi nặng (QCD-25)`, `QCD-26 PASS` (đã làm mờ biển số), `QCD-27 PASS`.
+- **Quyết định cuối cùng:** **`Rework`** — Lý do: có 1 lỗi nặng `QCD-25`, tỉ lệ lỗi chính mẫu QA `11.25%` vượt ngưỡng `5%`, còn `7` ca biên B/C trong `edge_cases.csv` chờ Coach duyệt và còn thiếu XML sửa tay cho `clip_02..04, 08..09`.
+- **Rủi ro còn lại:** 5 clip của Khanh (`clip_01, 05..07, 10`) có bản gán lại với trợ giúp AI cần duyệt hình học; các clip `clip_02..04, 08..09` còn ở trạng thái pre-label chưa rà hết thuộc tính và tracking; thiếu nhãn độc lập Round 1; chưa thay 9 clip `Standard YouTube License`, chưa điền nguồn thật cho `clip_10` và chưa phủ cảnh hẻm nhỏ hoặc trời mưa.
 
 ---
 
 ## 4. Bài học & Retro cuối buổi
 
-1. **Chỉ số bất ngờ nhất với nhóm & lý do:** Trên pre-label, `Cohen's kappa = 0.000` (cả `traffic_sign.group` và `traffic_light.color`) dù `drivable` đạt `F1 = 1.000`, và ở cảnh đêm `clip_10` model tạo tới **71 track / 25 ID switch** (phải xóa 45.1% và sửa 50.7%). Khi gán nhãn người thật độc lập (`Khanh vs Điệp`), chuẩn hóa `v0 -> v1` nâng `F1 micro` từ `0.309 -> 0.870` và `kappa` gộp từ `0.715 -> 0.834`, nhưng vẫn làm lộ điểm bất đồng `traffic_sign.group kappa = 0.124` trên `clip_10` — cho thấy F1 hình học không phản ánh hết chất lượng thuộc tính và tracking theo thời gian.
+1. **Chỉ số cần chú ý.** Trên 40 frame, so bản Khanh có trợ giúp AI với XML v1 của Điệp: F1 clip_01 = 0.577, clip_10 = 0.484, micro-F1 = 0.512 (136 cặp khớp). Chưa có IAA v0 độc lập để tính mức tăng. Hai bộ nhãn cùng nhận diện vùng mặt đường nhưng chênh nhau ở vạch sang đường và cụm đèn.
 2. **Quy tắc đổi nhiều nhất giữa `v0` và `v1`:** Quy tắc phạm vi vùng `drivable` (`CR-nhom-01`: trùm xuyên xe cùng chiều, dừng cứng tại dải phân cách/vạch đôi vàng), quy tắc tách cụm biển + loại biển quay lưng (`CR-nhom-02`), và quy tắc đèn đêm không ôm quầng sáng `bloom` / bộ đếm giây (`CR-nhom-03`).
 3. **Nếu thu thập lại dữ liệu, nhóm sẽ thay đổi gì (nguồn, loại cảnh, cách chọn overlap clip):** (a) **Nguồn:** Mỗi thành viên tự quay hoặc xin camera hành trình có xác nhận đồng ý đủ **10 video khác nhau** (hoặc lọc đúng YouTube Creative Commons CC BY) để đạt `QCD-25 PASS` ngay từ Task 0 thay vì cắt 9 clip từ 1 video `Standard YouTube License`; (b) **Loại cảnh:** Bổ sung ít nhất 2 clip **hẻm nhỏ/không vạch** và 1 clip trời mưa/mặt đường ướt cho đủ 4 loại cảnh bắt buộc; (c) **Overlap clip:** Giữ chiến lược chọn 2 clip tương phản (1 giao lộ ban ngày có vạch mờ/biển chồng + 1 giao lộ ban đêm lóa đèn), nhưng cắt sớm để cả 2 annotator hoàn thành độc lập trước khi đo IAA.
