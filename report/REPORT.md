@@ -17,7 +17,7 @@
 
 ## 2. Dữ liệu thu thập & Tiền xử lý
 
-- **Video nguồn:** *POV Driving in Cau Giay District, Hanoi | 4K UHD | Vietnam Road Trip* (YouTube ID: `SbNITwKd7l0`, kênh `Raw Hanoi Sounds`, đăng 2026-07-11, thời lượng gốc `579 s`).
+- **Video nguồn:** *POV Driving in Cau Giay District, Hanoi | 4K UHD | Vietnam Road Trip* (YouTube ID: `SbNITwKd7l0`, kênh `Raw Hanoi Sounds`, đăng 2026-07-11, thời lượng gốc `578.47 s` theo `ffprobe`).
 - **Quy trình tách frame bằng Python ([extract_frames.py](../scripts/extract_frames.py)):**
   - Trích xuất **10 clip** (`clip_01` .. `clip_10`) phân bố đều trong video, mỗi clip dài `4.0 s` ở tốc độ `5 fps` -> **20 frame/clip**, tổng cộng **200 frame** (`1280×720 px`).
   - Lưu ảnh gốc dạng JPEG (`data/frames/clip_XX/frame_0001.jpg`..`frame_0020.jpg`), đóng gói MP4 H.264 không tiếng (`data/clips/clip_XX.mp4`) để nạp CVAT video mode (`frame step 1`), và ghi bảng phân bổ tại [data/manifest.csv](../data/manifest.csv).

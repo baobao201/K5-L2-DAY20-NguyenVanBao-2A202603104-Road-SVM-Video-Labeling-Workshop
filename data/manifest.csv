@@ -1,0 +1,11 @@
+clip_id,role,assigned_r1,start_sec,end_sec,fps,num_frames,width,height,frames_dir,clip_path
+clip_01,overlap,Kien + Khanh,28.923,32.923,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_01,E:\VinUni\Labs\Day20\data\clips\clip_01.mp4
+clip_02,private,Kien,86.326,90.326,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_02,E:\VinUni\Labs\Day20\data\clips\clip_02.mp4
+clip_03,private,Kien,143.728,147.728,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_03,E:\VinUni\Labs\Day20\data\clips\clip_03.mp4
+clip_04,private,Kien,201.130,205.130,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_04,E:\VinUni\Labs\Day20\data\clips\clip_04.mp4
+clip_05,private,Khanh,258.532,262.532,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_05,E:\VinUni\Labs\Day20\data\clips\clip_05.mp4
+clip_06,private,Khanh,315.934,319.934,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_06,E:\VinUni\Labs\Day20\data\clips\clip_06.mp4
+clip_07,private,Khanh,373.337,377.337,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_07,E:\VinUni\Labs\Day20\data\clips\clip_07.mp4
+clip_08,private,Diep,430.739,434.739,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_08,E:\VinUni\Labs\Day20\data\clips\clip_08.mp4
+clip_09,private,Diep,488.141,492.141,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_09,E:\VinUni\Labs\Day20\data\clips\clip_09.mp4
+clip_10,private,Bao,545.543,549.543,5,20,1280,720,E:\VinUni\Labs\Day20\data\frames\clip_10,E:\VinUni\Labs\Day20\data\clips\clip_10.mp4

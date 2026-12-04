@@ -11,12 +11,19 @@
 Day20/
 ├── .venv/                          # Python virtual environment (yt-dlp, opencv-python)
 ├── requirements.txt                # Danh sách thư viện Python
+├── README.md                       # Hướng dẫn nhanh cho cả nhóm (cài venv, CVAT, lệnh CLI)
 ├── Lab_Day_20.html                 # Đề bài & rubric gốc của lớp
 ├── SUBMISSION.md                   # File hướng dẫn cấu trúc bài nộp (file này)
 ├── scripts/
-│   └── extract_frames.py           # Script Python cắt 10 clip + 200 frame JPG + manifest.csv
+│   ├── cvat_xml.py                 # Parser XML CVAT 1.1 + hàm IoU / polyline / Hungarian / kappa
+│   ├── extract_frames.py           # Cắt 10 clip + 200 frame JPG + manifest.csv
+│   ├── iaa_video.py                # Đo IAA (F1, polyline px, kappa, ID switch, flicker)
+│   ├── prelabel_acceptance.py      # Đếm accept / edit / delete / missed + ID switch pre-label
+│   ├── check_tracks.py             # Quét tự động QCV-21..24
+│   ├── gold_compare.py             # So team-gold + kiểm ngưỡng Release / Hold / Rework
+│   └── selftest.py                 # Tự kiểm tra toàn bộ pipeline script
 ├── data/
-│   ├── SbNITwKd7l0.mp4             # Video gốc đã tải (KHÔNG commit/nộp file thô này)
+│   ├── SbNITwKd7l0.mp4             # Video gốc đã tải (được .gitignore bỏ qua, KHÔNG nộp)
 │   ├── manifest.csv                # Bảng phân bổ clip_01..clip_10, timestamp, vai Round 1
 │   ├── frames/clip_01..clip_10/    # 200 ảnh frame_0001.jpg..frame_0020.jpg (20 frame/clip)
 │   └── clips/clip_01..clip_10.mp4  # 10 clip MP4 (5 fps, 1280px) sẵn sàng nạp lên CVAT
@@ -25,9 +32,11 @@ Day20/
 │   └── REPORT.md                   # Báo cáo tổng hợp quá trình & số liệu toàn buổi của nhóm
 └── submission/                     # >>> THƯ MỤC ĐÓNG GÓI NỘP BÀI CHÍNH THỨC <<<
     ├── CREDITS.md                  # Nguồn & giấy phép video
+    ├── cvat_labels.json            # Schema 5 lớp + thuộc tính dán thẳng vào CVAT Raw
     ├── guideline_v0.md             # (Xuất ra guideline_v0.pdf trước khi nộp)
     ├── guideline_v1.md             # (Xuất ra guideline_v1.pdf trước khi nộp)
     ├── changelog.md                # Lịch sử đổi v0 -> v1 (mỗi dòng trỏ đúng cr_id)
+    ├── cr_forms.md                 # Bản ghi các Google Form đề xuất cập nhật (CR-nhom-01..03)
     ├── prelabel_report.md          # Đánh giá pre-label (accept/edit/delete/missed, 3 chỗ sót)
     ├── iaa_report.md               # Báo cáo đồng thuận v0 và v0 -> v1 (đủ 5 chỉ số)
     ├── edge_cases.csv              # >= 5 ca khó + danh sách cr_id đã gửi Form
@@ -45,8 +54,17 @@ Day20/
 # Kích hoạt môi trường ảo (PowerShell)
 .\.venv\Scripts\Activate.ps1
 
-# Hoặc chạy trực tiếp không cần kích hoạt
+# Tự kiểm tra toàn bộ bộ script trên dữ liệu tổng hợp
+.\.venv\Scripts\python.exe .\scripts\selftest.py
+
+# Tách frame/clip từ video nguồn
 .\.venv\Scripts\python.exe .\scripts\extract_frames.py --input .\data\SbNITwKd7l0.mp4
+
+# Đo Pre-label acceptance / IAA / QC video / So team-gold
+.\.venv\Scripts\python.exe .\scripts\prelabel_acceptance.py --pre pre.xml --post post.xml
+.\.venv\Scripts\python.exe .\scripts\iaa_video.py --a ann1.xml --b ann2.xml
+.\.venv\Scripts\python.exe .\scripts\check_tracks.py --input clip.xml
+.\.venv\Scripts\python.exe .\scripts\gold_compare.py --gold team-gold.xml --preds ann1.xml ann2.xml --qc-csv .\submission\qc2_sheet.csv --edge-cases-csv .\submission\edge_cases.csv
 ```
 
 *(Nếu cần cài lại từ đầu trên máy thành viên khác: `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt`.)*
